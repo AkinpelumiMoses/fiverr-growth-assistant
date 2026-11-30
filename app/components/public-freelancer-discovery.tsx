@@ -1,22 +1,15 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { ArrowRight, ArrowUpRight, Search, Users, X, BriefcaseBusiness, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, Users, X, ChevronDown, Check, BriefcaseBusiness } from "lucide-react";
 
 type Member = {
-  id: string;
-  display_name: string | null;
-  primary_niche: string | null;
-  avatar_url: string | null;
-  cover_image_url: string | null;
-  bio: string | null;
-  skills: string | null;
-  services_offered: string | null;
-  experience_years: number | null;
-  availability_status: string | null;
-  total_count: number;
+  id: string; display_name: string | null; primary_niche: string | null;
+  avatar_url: string | null; cover_image_url: string | null; bio: string | null;
+  skills: string | null; services_offered: string | null; experience_years: number | null;
+  availability_status: string | null; total_count: number;
 };
 
 const nicheGroups = [
@@ -26,7 +19,6 @@ const nicheGroups = [
   { label: "Marketing, Content & Growth", items: ["Digital Marketing", "SEO & SEM", "Social Media Management", "Social Media Advertising", "Content Marketing", "Email Marketing", "Marketing Strategy", "E-commerce Management", "Sales & Lead Generation", "Public Relations", "Writing & Copywriting", "Technical Writing", "Translation & Localization"] },
   { label: "Business & Professional Services", items: ["Virtual Assistance", "Administrative Support", "Project Management", "Business Analysis", "Business Consulting", "Finance & Accounting", "Human Resources", "Customer Support", "Legal & Compliance", "Research & Education", "Voiceover & Audio", "Music & Sound Design"] },
 ];
-
 const featuredSpecialties = ["Web Development", "Branding & Graphic Design", "AI & Machine Learning", "UI/UX Design", "Digital Marketing"];
 
 export default function PublicFreelancerDiscovery() {
@@ -36,35 +28,37 @@ export default function PublicFreelancerDiscovery() {
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let active = true;
     const timer = window.setTimeout(async () => {
-      setLoading(true);
-      setError("");
+      setLoading(true); setError("");
       const { data, error: queryError } = await supabase.rpc("search_public_freelancers", {
-        p_search: search.trim() || null,
-        p_niche: niche || null,
-        p_profile_id: null,
-        p_limit: 6,
+        p_search: search.trim() || null, p_niche: niche || null, p_profile_id: null, p_limit: 6,
       });
       if (!active) return;
-      if (queryError) {
-        setError("Freelancer discovery is temporarily unavailable. Please try again shortly.");
-        setMembers([]);
-      } else {
-        setMembers((data ?? []) as Member[]);
-      }
+      if (queryError) { setError("Freelancer discovery is temporarily unavailable. Please try again shortly."); setMembers([]); }
+      else setMembers((data ?? []) as Member[]);
       setLoading(false);
     }, 260);
-    return () => {
-      active = false;
-      window.clearTimeout(timer);
-    };
+    return () => { active = false; window.clearTimeout(timer); };
   }, [search, niche, supabase]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onPointerDown = (event: MouseEvent) => { if (menuRef.current && !menuRef.current.contains(event.target as Node)) setMenuOpen(false); };
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
+    document.addEventListener("mousedown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => { document.removeEventListener("mousedown", onPointerDown); document.removeEventListener("keydown", onKeyDown); };
+  }, [menuOpen]);
 
   const hasFilter = Boolean(search.trim() || niche);
   const resultCount = Number(members[0]?.total_count ?? 0);
+  const chooseNiche = (value: string) => { setNiche(value); setMenuOpen(false); setExpandedGroup(null); };
 
   return (
     <section id="discover-freelancers" className="mile-discovery-section" aria-labelledby="mile-discovery-title">
@@ -81,28 +75,40 @@ export default function PublicFreelancerDiscovery() {
           </div>
         </div>
 
-        <div className="mile-discovery-search-panel">
-          <label className="mile-discovery-search">
-            <Search size={21} aria-hidden="true" />
-            <input value={search} onChange={event => setSearch(event.target.value)} placeholder="What kind of professional are you looking for?" aria-label="Search freelancers by name, skill or service" />
-            {search && <button type="button" aria-label="Clear search" onClick={() => setSearch("")}><X size={17} /></button>}
-          </label>
-          <label className="mile-discovery-select-wrap">
-            <span><SlidersHorizontal size={13} /> SPECIALTY</span>
-            <select value={niche} onChange={event => setNiche(event.target.value)} aria-label="Filter freelancers by specialty">
-              <option value="">All fields</option>
-              {nicheGroups.map(group => <optgroup key={group.label} label={group.label}>
-                {group.items.map(item => <option key={item} value={item}>{item}</option>)}
-              </optgroup>)}
-            </select>
-          </label>
+        <div className="mile-discovery-search-wrap" ref={menuRef}>
+          <div className="mile-discovery-searchbar">
+            <Search className="mile-discovery-search-icon" size={21} aria-hidden="true" />
+            <input value={search} onChange={event => setSearch(event.target.value)} placeholder="What kind of professional are you looking for?" aria-label="Search freelancers by name, skill or service" onFocus={() => setMenuOpen(false)} />
+            {search && <button className="mile-discovery-clear" type="button" aria-label="Clear search" onClick={() => setSearch("")}><X size={16} /></button>}
+            <span className="mile-discovery-search-divider" />
+            <button type="button" className={`mile-specialty-trigger${menuOpen ? " is-open" : ""}`} aria-expanded={menuOpen} aria-haspopup="dialog" onClick={() => setMenuOpen(value => !value)}>
+              <span><small>SPECIALTY</small><strong>{niche || "All fields"}</strong></span><ChevronDown size={17} />
+            </button>
+            <button type="button" className="mile-discovery-submit" aria-label="Search freelancers"><Search size={19} /><span>Search</span></button>
+          </div>
+
+          {menuOpen && <div className="mile-specialty-menu" role="dialog" aria-label="Choose a professional specialty">
+            <div className="mile-specialty-menu-head"><div><strong>Explore specialties</strong><span>Choose a field to find relevant people</span></div><button type="button" onClick={() => setMenuOpen(false)} aria-label="Close specialties"><X size={17} /></button></div>
+            <button type="button" className={`mile-specialty-all${!niche ? " is-selected" : ""}`} onClick={() => chooseNiche("")}><span><b>All fields</b><small>Explore every professional category</small></span>{!niche && <Check size={17} />}</button>
+            <div className="mile-specialty-groups">
+              {nicheGroups.map((group, index) => {
+                const expanded = expandedGroup === group.label;
+                const groupSelected = group.items.includes(niche);
+                return <section className={`mile-specialty-group${expanded ? " is-expanded" : ""}`} key={group.label}>
+                  <button type="button" className="mile-specialty-group-trigger" aria-expanded={expanded} onClick={() => setExpandedGroup(expanded ? null : group.label)}>
+                    <span className="mile-specialty-group-index">0{index + 1}</span><span className="mile-specialty-group-name">{group.label}<small>{group.items.length} specialties</small></span>{groupSelected && <i className="mile-specialty-selected-dot" />}<ChevronDown size={17} />
+                  </button>
+                  {expanded && <div className="mile-specialty-subcategories">{group.items.map(item => <button type="button" key={item} className={niche === item ? "is-selected" : ""} onClick={() => chooseNiche(item)}>{item}{niche === item && <Check size={14} />}</button>)}</div>}
+                </section>;
+              })}
+            </div>
+            <div className="mile-specialty-menu-foot"><span>{niche ? `Selected: ${niche}` : "Not sure? Start with all fields."}</span><button type="button" onClick={() => chooseNiche("")}>Clear selection</button></div>
+          </div>}
         </div>
 
         <div className="mile-discovery-explore-row">
-          <span>EXPLORE POPULAR FIELDS</span>
-          <div className="mile-discovery-tags">
-            {featuredSpecialties.map(item => <button key={item} type="button" aria-pressed={niche === item} className={niche === item ? "is-active" : ""} onClick={() => setNiche(current => current === item ? "" : item)}>{item}</button>)}
-          </div>
+          <span>POPULAR FIELDS</span>
+          <div className="mile-discovery-tags">{featuredSpecialties.map(item => <button key={item} type="button" aria-pressed={niche === item} className={niche === item ? "is-active" : ""} onClick={() => chooseNiche(niche === item ? "" : item)}>{item}</button>)}</div>
         </div>
 
         <div className="mile-discovery-results-head">
@@ -114,29 +120,19 @@ export default function PublicFreelancerDiscovery() {
           : error ? <p className="mile-discovery-empty" role="status">{error}</p>
           : members.length ? <div className="mile-discovery-grid">{members.map(member => {
             const initials = (member.display_name || "MILE").split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
-            const skillTags = (member.skills || member.services_offered || "").split(/[,|•\n]/).map(value => value.trim()).filter(Boolean).slice(0, 3);
+            const skillTags = (member.skills || member.services_offered || "").split(/[,|•\n]/).map(value => value.trim()).filter(Boolean).slice(0, 2);
             const availability = member.availability_status === "open" ? "Open to work" : member.availability_status === "limited" ? "Limited availability" : "MILE member";
             return <article className="mile-discovery-card" key={member.id}>
               <Link href={`/community/${member.id}`} className={`mile-discovery-card-cover${member.cover_image_url ? " has-cover" : " no-cover"}`} aria-label={`View ${member.display_name || "freelancer"}'s profile`}>
-                {member.cover_image_url ? <img src={member.cover_image_url} alt="" loading="lazy" /> : <span className="mile-discovery-cover-art" aria-hidden="true"><i className="cover-art-orbit" /><i className="cover-art-block" /><span className="cover-art-word">MILE<span> / PEOPLE IN MOTION</span></span><b>{initials}</b></span>}
-                <span className="mile-discovery-cover-label">MILE NETWORK</span>
-                <span className="mile-discovery-cover-arrow"><ArrowUpRight size={18} /></span>
+                {member.cover_image_url ? <img src={member.cover_image_url} alt="" loading="lazy" /> : <span className="mile-discovery-cover-art" aria-hidden="true"><i className="cover-art-orbit" /><i className="cover-art-path" /><span className="cover-art-word">MILE<span>EVERY STEP HAS A PURPOSE</span></span><b>{initials}</b></span>}
+                <span className="mile-discovery-cover-label">MILE / NETWORK</span><span className="mile-discovery-cover-arrow"><ArrowUpRight size={17} /></span>
               </Link>
               <div className="mile-discovery-card-body">
-                <div className="mile-discovery-card-identity">
-                  <div className="mile-discovery-avatar">{member.avatar_url ? <img src={member.avatar_url} alt={`${member.display_name || "Freelancer"} profile`} loading="lazy" /> : initials}</div>
-                  <span className={member.availability_status === "open" ? "mile-member-status is-open" : "mile-member-status"}><i />{availability}</span>
-                </div>
-                <div className="mile-discovery-card-intro">
-                  <h3>{member.display_name || "MILE freelancer"}</h3>
-                  <p className="mile-discovery-niche">{member.primary_niche || "Independent professional"}</p>
-                </div>
+                <div className="mile-discovery-card-identity"><div className="mile-discovery-avatar">{member.avatar_url ? <img src={member.avatar_url} alt={`${member.display_name || "Freelancer"} profile`} loading="lazy" /> : initials}</div><span className={member.availability_status === "open" ? "mile-member-status is-open" : "mile-member-status"}><i />{availability}</span></div>
+                <div className="mile-discovery-card-intro"><h3>{member.display_name || "MILE freelancer"}</h3><p className="mile-discovery-niche">{member.primary_niche || "Independent professional"}</p></div>
                 <p className="mile-discovery-bio">{member.bio || member.services_offered || member.skills || "Visit this profile to learn more about their work, skills and experience."}</p>
                 {skillTags.length > 0 && <div className="mile-discovery-skill-tags">{skillTags.map((tag, index) => <span key={`${tag}-${index}`}>{tag}</span>)}</div>}
-                <div className="mile-discovery-card-footer">
-                  <span>{typeof member.experience_years === "number" && member.experience_years > 0 ? `${member.experience_years}+ years experience` : "Independent professional"}</span>
-                  <Link href={`/community/${member.id}`}>View profile <ArrowRight size={15} /></Link>
-                </div>
+                <div className="mile-discovery-card-footer"><span>{typeof member.experience_years === "number" && member.experience_years > 0 ? `${member.experience_years}+ years experience` : "Independent professional"}</span><Link href={`/community/${member.id}`}>View profile <ArrowRight size={15} /></Link></div>
               </div>
             </article>;
           })}</div>
