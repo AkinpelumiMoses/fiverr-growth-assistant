@@ -20,15 +20,43 @@ export async function middleware(request: NextRequest) {
 
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
-  const isDashboard = request.nextUrl.pathname.startsWith("/dashboard");
-  const isCommunity = request.nextUrl.pathname.startsWith("/community");
+  const pathname = request.nextUrl.pathname;
+  const isDashboard = pathname.startsWith("/dashboard");
+  const isCommunity = pathname.startsWith("/community");
+
   if ((isDashboard || isCommunity) && !claims) {
     const loginUrl = request.nextUrl.clone();
     loginUrl.pathname = "/login";
-    loginUrl.searchParams.set("next", request.nextUrl.pathname);
+    loginUrl.searchParams.set("next", pathname);
     return NextResponse.redirect(loginUrl);
   }
-  if (claims && ["/login", "/signup"].includes(request.nextUrl.pathname)) {
+
+  if (claims && (isDashboard || isCommunity)) {
+    const userId = String(claims.sub ?? "");
+    const { data: profile } = await supabase.from("profiles")
+      .select("phone_verified_at").eq("id", userId).maybeSingle();
+
+    if (!profile?.phone_verified_at && pathname !== "/verify-phone") {
+      const verifyUrl = request.nextUrl.clone();
+      verifyUrl.pathname = "/verify-phone";
+      verifyUrl.search = "";
+      return NextResponse.redirect(verifyUrl);
+    }
+
+    if (isCommunity) {
+      const { data: membership } = await supabase.from("community_memberships")
+        .select("status").eq("user_id", userId).maybeSingle();
+      if (membership?.status !== "active") {
+        const workspaceUrl = request.nextUrl.clone();
+        workspaceUrl.pathname = "/dashboard";
+        workspaceUrl.search = "";
+        workspaceUrl.searchParams.set("notice", "community_verification_required");
+        return NextResponse.redirect(workspaceUrl);
+      }
+    }
+  }
+
+  if (claims && ["/login", "/signup"].includes(pathname)) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
   return response;
