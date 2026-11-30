@@ -2675,3 +2675,70 @@ body{background:var(--page);color:var(--ink)}
  .mile-header-search-enter{font-size:8px}
  .mile-category-nav-inner{padding-inline:13px}
 }
+
+
+/* Public navigation: clear primary actions + browsable fields, inspired by marketplace discovery patterns */
+.mile-header{background:rgba(250,250,246,.97);backdrop-filter:blur(18px);border-bottom:1px solid #e6e9e1}
+.mile-header-inner{height:76px;max-width:1440px;padding:0 clamp(22px,4vw,58px);gap:clamp(16px,2.1vw,32px)}
+.mile-brand{flex:0 0 auto}
+.mile-brand-logo{display:block;width:104px;height:auto;max-height:48px;object-fit:contain}
+.mile-header-discovery{flex:1;max-width:370px;min-width:180px}
+.mile-header-discovery>a{display:flex;align-items:center;gap:11px;min-height:42px;padding:0 8px 0 14px;border:1px solid #e0e5da;border-radius:8px;background:#fff;color:#687367;text-decoration:none;font-size:10px;font-weight:600;transition:border-color .18s,box-shadow .18s}
+.mile-header-discovery>a:hover{border-color:#b9c99f;box-shadow:0 5px 16px rgba(35,53,30,.06)}
+.mile-header-search-mark{font-size:23px;line-height:1;color:#61794a}
+.mile-header-discovery>a>span:nth-child(2){flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mile-header-search-enter{display:flex;align-items:center;gap:5px;padding:7px 9px;border-radius:5px;background:#edf4e3;color:#3e5e2b;font-size:9px;font-weight:800}
+.mile-desktop-nav{gap:clamp(15px,2vw,27px)}
+.mile-desktop-nav a{position:relative;padding:8px 0;color:#4e594e;font-size:10px;font-weight:700;white-space:nowrap}
+.mile-desktop-nav a:after{position:absolute;content:"";left:0;right:100%;bottom:1px;height:2px;border-radius:3px;background:#a9d44a;transition:right .18s}
+.mile-desktop-nav a:hover:after{right:0}
+.mile-header-actions{gap:18px;flex:none}
+.mile-header-actions .mile-login{font-size:10px;font-weight:750;white-space:nowrap}
+.mile-header-actions .mile-button{min-height:42px;padding:0 16px;gap:9px;border-radius:7px;font-size:10px;white-space:nowrap}
+.mile-category-nav{border-top:1px solid #eff1eb;background:#fff}
+.mile-category-nav-inner{display:flex;align-items:center;gap:clamp(17px,2.4vw,34px);max-width:1440px;min-height:43px;margin:auto;padding:0 clamp(22px,4vw,58px);overflow-x:auto;scrollbar-width:none}
+.mile-category-nav-inner::-webkit-scrollbar{display:none}
+.mile-category-nav-label{flex:none;color:#899283;font-size:8px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.mile-category-nav-inner>a{display:inline-flex;align-items:center;gap:7px;flex:none;padding:13px 0;color:#596455;text-decoration:none;font-size:9px;font-weight:650;white-space:nowrap;transition:color .18s}
+.mile-category-nav-inner>a svg{opacity:0;transform:translateX(-4px);transition:opacity .18s,transform .18s}
+.mile-category-nav-inner>a:hover{color:#355426}
+.mile-category-nav-inner>a:hover svg{opacity:1;transform:translateX(0)}
+.mile-menu-toggle{flex:none;border-radius:7px}
+@media(max-width:1180px){
+ .mile-header-inner{gap:15px}
+ .mile-header-discovery{max-width:285px}
+ .mile-desktop-nav{gap:14px}
+ .mile-desktop-nav a{font-size:9px}
+ .mile-header-actions{gap:12px}
+ .mile-header-actions .mile-button{padding-inline:12px}
+ .mile-category-nav-inner{gap:22px}
+}
+@media(max-width:900px){
+ .mile-header-inner{height:70px}
+ .mile-header-discovery{max-width:none}
+ .mile-desktop-nav{display:none}
+ .mile-header-actions{display:flex;margin-left:auto}
+ .mile-category-nav-inner{min-height:40px}
+}
+@media(max-width:760px){
+ .mile-header-inner{height:66px;padding:0 17px;gap:12px}
+ .mile-brand-logo{width:88px}
+ .mile-header-discovery{min-width:0;max-width:none}
+ .mile-header-discovery>a{min-height:39px;gap:7px;padding-left:10px;font-size:9px}
+ .mile-header-search-mark{font-size:20px}
+ .mile-header-search-enter{padding:6px;font-size:0}
+ .mile-header-search-enter svg{width:13px;height:13px}
+ .mile-header-actions{display:none}
+ .mile-menu-toggle{width:38px;height:38px;flex:none}
+ .mile-category-nav-inner{min-height:39px;padding:0 17px;gap:20px}
+ .mile-category-nav-label{font-size:7px}
+ .mile-category-nav-inner>a{padding:11px 0;font-size:8px}
+ .mile-mobile-menu{padding:8px 17px 18px;box-shadow:0 15px 30px rgba(24,37,24,.08)}
+ .mile-mobile-menu>a{display:flex;align-items:center;justify-content:space-between;font-size:12px}
+}
+@media(max-width:380px){
+ .mile-header-inner{padding-inline:12px;gap:8px}
+ .mile-brand-logo{width:76px}
+ .mile-header-discovery>a{font-size:8px;padding-left:8px}
+ .mile-category-nav-inner{padding-inline:12px}
+}
