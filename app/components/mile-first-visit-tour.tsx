@@ -1,24 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { ArrowLeft, ArrowRight, Compass, Handshake, MessageCircle, Sparkles, Users, X } from "lucide-react";
 
 const tourSteps = [
   { label: "WELCOME TO MILE", title: "Every step has a purpose.", body: "MILE is a network for freelancers to meet people, share opportunities, learn from one another and keep good work moving. This short tour will show you where to begin.", icon: Sparkles },
-  { label: "YOUR PROFESSIONAL IDENTITY", title: "Start with your profile.", body: "Introduce your work, add your skills and services, and tell people what kind of opportunities or collaboration you are open to. You control whether your profile appears in public discovery.", icon: Users, action: "Open profile", section: "Profile" },
-  { label: "FIND YOUR PEOPLE", title: "Discover the network.", body: "Explore freelancers by niche, skills and services. Look for people whose experience complements yours, not only people who do exactly what you do.", icon: Compass, action: "Explore Community", section: "Community" },
-  { label: "BE PART OF THE CONVERSATION", title: "Community is where ideas move.", body: "Share useful lessons, ask questions, discuss challenges and learn from other people building independent careers.", icon: Users, action: "Visit Community", section: "Community" },
-  { label: "KEEP THE CONVERSATION GOING", title: "Make room for collaboration.", body: "Use private messages to discuss an introduction, a project or a possible way to work together. Be clear, respectful and thoughtful with every connection.", icon: MessageCircle, action: "Open messages", href: "/messages" },
-  { label: "YOUR NEXT MOVE", title: "Build progress one step at a time.", body: "Use your workspace, Growth Plan and AI Growth Coach to organise your services, review what is happening and decide what to improve next. You do not have to do everything today.", icon: Handshake, action: "Explore the MILE guide", href: "/explore" },
+  { label: "YOUR PROFESSIONAL IDENTITY", title: "Start with your profile.", body: "Introduce your work, add your skills and services, and tell people what kind of opportunities or collaboration you are open to. You control whether your profile appears in public discovery.", icon: Users },
+  { label: "FIND YOUR PEOPLE", title: "Discover the network.", body: "Explore freelancers by niche, skills and services. Look for people whose experience complements yours, not only people who do exactly what you do.", icon: Compass },
+  { label: "BE PART OF THE CONVERSATION", title: "Community is where ideas move.", body: "Share useful lessons, ask questions, discuss challenges and learn from other people building independent careers.", icon: Users },
+  { label: "KEEP THE CONVERSATION GOING", title: "Make room for collaboration.", body: "Use private messages to discuss an introduction, a project or a possible way to work together. Be clear, respectful and thoughtful with every connection.", icon: MessageCircle },
+  { label: "YOUR NEXT MOVE", title: "Build progress one step at a time.", body: "Use your workspace, Growth Plan and AI Growth Coach to organise your services, review what is happening and decide what to improve next. You do not have to do everything today.", icon: Handshake },
 ];
 
 export default function MileFirstVisitTour({ userId, onComplete }: { userId: string; onComplete: () => void }) {
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
-  const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
   const current = tourSteps[step];
   const Icon = current.icon;
