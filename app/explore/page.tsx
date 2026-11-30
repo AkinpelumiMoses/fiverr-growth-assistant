@@ -26,7 +26,7 @@ export default function ExploreMilePage() {
 
     <section className="mile-guide-hero">
       <div className="mile-guide-hero-copy"><p className="mile-guide-kicker"><span/> THE MILE FIELD GUIDE</p><h1>Know your way<br/><em>around MILE.</em></h1><span>MILE brings your professional network, opportunities and growth tools into one place. This guide shows you what is here, how each part works and where your next step could begin.</span><div className="mile-guide-hero-actions"><Link href="/signup" className="mile-guide-cta">Become part of MILE <ArrowRight size={16}/></Link><Link href="/#discover-freelancers" className="mile-guide-secondary">Meet the community <ArrowUpRight size={15}/></Link></div></div>
-      <div className="mile-guide-visual" aria-label="The MILE journey: discover, connect, collaborate and grow">
+      <div className="mile-guide-visual" role="img" aria-label="The MILE journey: discover, connect, collaborate and grow">
         <div className="mile-guide-visual-top"><span>THE MILE JOURNEY</span><span>01 — 04</span></div>
         <div className="mile-guide-route"><div><i>01</i><span>Discover</span></div><div><i>02</i><span>Connect</span></div><div><i>03</i><span>Collaborate</span></div><div><i>04</i><span>Grow</span></div></div>
         <div className="mile-guide-visual-foot"><span>EVERY STEP HAS A PURPOSE.</span><span>MOVE FORWARD, TOGETHER.</span></div>
