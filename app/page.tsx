@@ -2,14 +2,14 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, BookOpen, Compass, Menu, Route, Users, X } from "lucide-react";
 import PublicFreelancerDiscovery from "./components/public-freelancer-discovery";
 
 const navigation = [
-  ["Find people", "#discover-freelancers"],
-  ["The MILE guide", "/explore"],
-  ["How it works", "#how-it-works"],
-  ["Our approach", "#our-approach"],
+  ["Find people", "#discover-freelancers", Users],
+  ["The MILE guide", "/explore", BookOpen],
+  ["How it works", "#how-it-works", Route],
+  ["Our approach", "#our-approach", Compass],
 ];
 
 const pillars = [
@@ -65,8 +65,11 @@ export default function Home() {
           </Link>
 
           <nav className="mile-desktop-nav" aria-label="Main navigation">
-            {navigation.map(([label, href]) => (
-              <a key={href} href={href}>{label}</a>
+            {navigation.map(([label, href, Icon]) => (
+              <a key={href} href={href} className="mile-nav-link">
+                <Icon size={14} strokeWidth={1.8} aria-hidden="true" />
+                <span>{label}</span>
+              </a>
             ))}
           </nav>
 
@@ -89,8 +92,11 @@ export default function Home() {
 
         {menuOpen && (
           <div className="mile-mobile-menu" role="dialog" aria-label="Mobile navigation">
-            {navigation.map(([label, href]) => (
-              <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
+            {navigation.map(([label, href, Icon]) => (
+              <a key={href} href={href} className="mile-mobile-nav-link" onClick={() => setMenuOpen(false)}>
+                <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
+                <span>{label}</span>
+              </a>
             ))}
             <Link href="/login" onClick={() => setMenuOpen(false)}>Log in</Link>
             <Link href="/signup" className="mile-mobile-join" onClick={() => setMenuOpen(false)}>
