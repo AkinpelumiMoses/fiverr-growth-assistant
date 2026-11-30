@@ -17,26 +17,24 @@ const tourSteps = [
 export default function MileFirstVisitTour({ userId, onComplete }: { userId: string; onComplete: () => void }) {
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
   const router = useRouter();
   const supabase = useMemo(() => createClient(), []);
   const current = tourSteps[step];
   const Icon = current.icon;
 
-  async function finish() {
-    if (saving) return;
+  async function finish(): Promise<boolean> {
+    if (saving) return false;
     setSaving(true);
+    setSaveError("");
     const { error } = await supabase.from("profiles").update({ platform_tour_completed: true }).eq("id", userId);
     setSaving(false);
-    if (error) return;
-    onComplete();
-  }
-
-  function followAction() {
-    if (current.href) router.push(current.href);
-    else if (current.section) {
-      window.dispatchEvent(new CustomEvent("mile:navigate", { detail: current.section }));
+    if (error) {
+      setSaveError("We couldn't save your tour progress. Please try again.");
+      return false;
     }
-    void finish();
+    onComplete();
+    return true;
   }
 
   return <div className="fixed inset-0 z-[160] flex items-center justify-center bg-[#071009]/75 p-4 backdrop-blur-md" role="presentation">
@@ -52,10 +50,10 @@ export default function MileFirstVisitTour({ userId, onComplete }: { userId: str
           <div className="flex items-center gap-2"><span className="text-xs font-extrabold text-[#253323]">{String(step+1).padStart(2,"0")}</span><span className="text-[10px] text-[#929b8a]">of {String(tourSteps.length).padStart(2,"0")}</span><div className="ml-2 flex gap-1">{tourSteps.map((item,index)=><span key={item.label} className={index===step?"h-1.5 w-5 rounded-full bg-[#668b32]":"h-1.5 w-1.5 rounded-full bg-[#d8dfd0]"}/>)}</div></div>
           <div className="flex items-center gap-2">
             {step>0 && <button type="button" onClick={()=>setStep(value=>value-1)} className="inline-flex items-center gap-1 rounded-xl px-3 py-3 text-xs font-bold text-[#687462] hover:bg-[#edf2e7]"><ArrowLeft size={14}/> Back</button>}
-            {current.action ? <button type="button" onClick={followAction} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-[#17231a] px-4 py-3 text-xs font-extrabold text-[#d7f36a] hover:bg-[#263b25]">{current.action} <ArrowRight size={14}/></button>
-              : <button type="button" onClick={step===tourSteps.length-1?finish:()=>setStep(value=>value+1)} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-[#17231a] px-5 py-3 text-xs font-extrabold text-[#d7f36a] hover:bg-[#263b25]">{step===tourSteps.length-1?"Start exploring": "Next"} <ArrowRight size={14}/></button>}
+            <button type="button" onClick={step===tourSteps.length-1?finish:()=>setStep(value=>value+1)} disabled={saving} className="inline-flex items-center gap-2 rounded-xl bg-[#17231a] px-5 py-3 text-xs font-extrabold text-[#d7f36a] hover:bg-[#263b25]">{saving?"Saving…":step===tourSteps.length-1?"Start exploring":"Next"} <ArrowRight size={14}/></button>
           </div>
         </div>
+        {saveError && <p role="alert" className="mt-4 text-[10px] font-semibold text-red-700">{saveError}</p>}
         <button type="button" onClick={finish} disabled={saving} className="mt-5 text-[10px] font-semibold text-[#929b8a] hover:text-[#354a2b]">{saving?"Saving…":"Skip tour for now"}</button>
       </div>
     </section>
