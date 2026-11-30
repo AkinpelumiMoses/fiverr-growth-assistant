@@ -2536,7 +2536,7 @@ body{background:var(--page);color:var(--ink)}
 .mile-discovery-skeleton{height:340px}
 @media(max-width:760px){
  .mile-discovery-searchbar{
-  position:relative;display:grid;grid-template-columns:minmax(0,1fr) 92px;
+  position:relative;display:grid;box-sizing:border-box;width:100%;max-width:100%;grid-template-columns:minmax(0,1fr) 58px;
   grid-template-areas:"query query" "specialty submit";
   align-items:stretch;gap:9px;padding:12px;border-radius:14px;
  }
@@ -2547,19 +2547,19 @@ body{background:var(--page);color:var(--ink)}
  .mile-discovery-search-divider{display:none}
  .mile-specialty-trigger{grid-area:specialty;display:flex;width:100%;min-width:0;max-width:none;min-height:58px;margin:0;padding:8px 11px;border:1px solid #dfe7d8;border-radius:9px}
  .mile-specialty-trigger strong{max-width:100%;font-size:10px}
- .mile-discovery-submit{grid-area:submit;display:flex;width:100%;min-width:0;height:58px;margin:0;padding:0 8px;border-radius:9px;font-size:10px}
- .mile-discovery-submit span{display:inline}
+ .mile-discovery-submit{grid-area:submit;display:flex;box-sizing:border-box;align-items:center;justify-content:center;width:58px;min-width:58px;max-width:58px;height:58px;margin:0;padding:0;border-radius:9px;font-size:10px}
+ .mile-discovery-submit span{display:none!important}.mile-discovery-submit svg{width:23px;height:23px;flex:none}
  .mile-specialty-menu{right:0;width:100%;max-height:74vh}
  .mile-specialty-groups{max-height:48vh}
  .mile-discovery-card-cover{height:165px}
  .mile-discovery-card-body{padding-inline:16px}
 }
 @media(max-width:420px){
- .mile-discovery-searchbar{grid-template-columns:minmax(0,1fr) 82px;gap:8px;padding:10px}
+ .mile-discovery-searchbar{grid-template-columns:minmax(0,1fr) 54px;gap:8px;padding:10px}
  .mile-discovery-search-icon{left:20px;top:27px}
  .mile-discovery-searchbar>input{height:50px;font-size:12px;padding-left:39px;padding-right:34px}
  .mile-discovery-clear{right:98px;top:20px}
- .mile-specialty-trigger,.mile-discovery-submit{min-height:54px;height:54px}
+ .mile-specialty-trigger{min-height:54px;height:54px}.mile-discovery-submit{width:54px;min-width:54px;max-width:54px;min-height:54px;height:54px}
  .mile-specialty-trigger{padding:7px 9px}
  .mile-specialty-trigger>span{gap:3px}
  .mile-specialty-trigger small{font-size:7px}
