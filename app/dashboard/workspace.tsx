@@ -92,6 +92,7 @@ export default function DashboardWorkspace() {
   const [notice, setNotice] = useState("");
   const [userEmail, setUserEmail] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [communityMembershipStatus, setCommunityMembershipStatus] = useState<"active" | "suspended" | "left" | null>(null);
   const [showFirstVisitTour, setShowFirstVisitTour] = useState(false);
   const [avatarUploading, setAvatarUploading] = useState(false);
   const [coverUploading, setCoverUploading] = useState(false);
@@ -213,18 +214,20 @@ export default function DashboardWorkspace() {
         return;
       }
       setUserEmail(user.email ?? "");
-      const [profileResult, privateProfileResult, gigsResult, performanceResult, tasksResult] = await Promise.all([
+      const [profileResult, privateProfileResult, gigsResult, performanceResult, tasksResult, membershipResult] = await Promise.all([
         supabase.from("profiles").select("id,display_name,fiverr_username,seller_level,primary_niche,website_url,avatar_url,cover_image_url,bio,fiverr_profile_url,skills,experience_years,community_discoverable,onboarding_completed,platform_tour_completed,work_platforms,upwork_profile_url,linkedin_url,other_work_url,availability_status,services_offered,looking_for,collaboration_interests,preferred_project_types,email_verified_at,phone_verified_at,identity_verification_status,identity_verified_at,profile_strength_score").eq("id", user.id).maybeSingle(),
         supabase.from("profile_private").select("ideal_client").eq("user_id", user.id).maybeSingle(),
         supabase.from("gigs").select("id,title,description,tags,category,subcategory,starting_price,currency,status,gig_url").eq("user_id", user.id).order("created_at", { ascending: false }),
         supabase.from("performance_entries").select("id,period_start,period_end,impressions,clicks,orders,revenue,currency,gig_id").eq("user_id", user.id).order("period_start", { ascending: false }),
         supabase.from("growth_tasks").select("id,title,description,category,priority,status").eq("user_id", user.id).order("created_at", { ascending: true }),
+        supabase.from("community_memberships").select("status").eq("user_id", user.id).maybeSingle(),
       ]);
       if (!active) return;
-      const failed = [profileResult.error, privateProfileResult.error, gigsResult.error, performanceResult.error, tasksResult.error].find(Boolean);
+      const failed = [profileResult.error, privateProfileResult.error, gigsResult.error, performanceResult.error, tasksResult.error, membershipResult.error].find(Boolean);
       if (failed) setNotice(failed.message);
       const p = profileResult.data as Profile | null;
       setProfile(p);
+      setCommunityMembershipStatus((membershipResult.data?.status as "active" | "suspended" | "left" | undefined) ?? null);
       setShowFirstVisitTour(Boolean(p && !p.platform_tour_completed));
       setProfileForm({
         display_name: p?.display_name ?? (user.user_metadata?.full_name ?? ""),
@@ -615,10 +618,14 @@ export default function DashboardWorkspace() {
       const { data,error } = await supabase.from("profiles").upsert({
         id:user.id,display_name:profileForm.display_name.trim()||null,fiverr_username:profileForm.fiverr_username.trim()||null,
         seller_level:profileForm.seller_level||null,primary_niche:profileForm.primary_niche.trim()||null,
-        website_url:profileForm.website_url.trim()||null,avatar_url:publicFile.publicUrl,onboarding_completed:true,updated_at:new Date().toISOString(),
+        website_url:profileForm.website_url.trim()||null,avatar_url:publicFile.publicUrl,
+        onboarding_completed:Boolean(profileForm.display_name.trim() && profileForm.primary_niche.trim() && profileForm.bio.trim() && profileForm.skills.trim() && profileForm.work_platforms.length > 0),
+        updated_at:new Date().toISOString(),
       }).select("*").single();
       if(error){await supabase.storage.from("avatars").remove([path]);throw new Error(error.message);}
-      setProfile(data as Profile); setNotice("Profile picture updated."); closeAvatarCropper();
+      setProfile(data as Profile);
+      await refreshCommunityMembership(user.id);
+      setNotice("Profile picture updated."); closeAvatarCropper();
     } catch(error) { setNotice(error instanceof Error ? error.message : "Your profile picture could not be saved."); }
     finally { setAvatarUploading(false); }
   }
@@ -672,6 +679,12 @@ export default function DashboardWorkspace() {
     } finally { setCoverUploading(false); }
   }
 
+  async function refreshCommunityMembership(userId: string) {
+    const { data, error } = await supabase.from("community_memberships").select("status").eq("user_id", userId).maybeSingle();
+    if (error) { setNotice(error.message); return; }
+    setCommunityMembershipStatus((data?.status as "active" | "suspended" | "left" | undefined) ?? null);
+  }
+
   async function saveProfile() {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return setNotice("Please log in again to save your profile.");
@@ -697,7 +710,7 @@ export default function DashboardWorkspace() {
       looking_for: profileForm.looking_for.trim() || null,
       collaboration_interests: profileForm.collaboration_interests,
       preferred_project_types: profileForm.preferred_project_types,
-      onboarding_completed: true,
+      onboarding_completed: Boolean(profileForm.display_name.trim() && profileForm.primary_niche.trim() && profileForm.bio.trim() && profileForm.skills.trim() && profileForm.work_platforms.length > 0 && profile?.avatar_url),
       updated_at: new Date().toISOString(),
     }).select("*").single();
     if (error) {
@@ -709,6 +722,7 @@ export default function DashboardWorkspace() {
         updated_at: new Date().toISOString(),
       });
       setProfile(data as Profile);
+      await refreshCommunityMembership(user.id);
       setNotice(privateError ? `Public profile saved, but private details could not be saved: ${privateError.message}` : "Your profile has been saved.");
     }
     setSaving(false);
@@ -926,7 +940,7 @@ export default function DashboardWorkspace() {
       <div className="workspace-content mx-auto max-w-[1760px] px-4 py-6 sm:px-6 md:px-8 md:py-8 2xl:px-10">
         {notice && <div role="status" className="mb-5 rounded-lg border border-[#d8eadf] bg-[#f0faf3] px-4 py-3 text-xs text-[#246642]">{notice}</div>}
         {loading ? <div className="py-24 text-center text-sm text-[#777d77]">Loading your workspace…</div> : <>
-          {section === "Community" && <CommunityPage /> }
+          {section === "Community" && (communityMembershipStatus === "active" ? <CommunityPage /> : <section className="mx-auto max-w-3xl rounded-3xl border border-[#e1e8df] bg-white p-6 shadow-sm sm:p-9"><div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#eff5e8] text-[#36532b]"><ShieldCheck size={23}/></div><p className="mt-5 text-[10px] font-extrabold uppercase tracking-[.18em] text-[#567044]">MILE member access</p><h2 className="mt-2 text-2xl font-extrabold tracking-tight text-[#202820]">Your community access is not active yet.</h2><p className="mt-3 max-w-xl text-sm leading-6 text-[#68756b]">Community access opens when your email is confirmed, your phone is verified and your six core profile details are complete. Identity verification is separate and can be completed later when document verification becomes available.</p><div className="mt-6 grid gap-3 sm:grid-cols-3"><div className="rounded-xl border border-[#e5ebe4] bg-[#f8faf7] p-4"><p className="text-[10px] font-bold uppercase tracking-wide text-[#78847a]">Email</p><p className="mt-2 text-sm font-bold text-[#263329]">{profile?.email_verified_at ? "Confirmed" : "Not confirmed"}</p></div><div className="rounded-xl border border-[#e5ebe4] bg-[#f8faf7] p-4"><p className="text-[10px] font-bold uppercase tracking-wide text-[#78847a]">Phone</p><p className="mt-2 text-sm font-bold text-[#263329]">{profile?.phone_verified_at ? "Verified" : "Required"}</p></div><div className="rounded-xl border border-[#e5ebe4] bg-[#f8faf7] p-4"><p className="text-[10px] font-bold uppercase tracking-wide text-[#78847a]">Core profile</p><p className="mt-2 text-sm font-bold text-[#263329]">{profile?.onboarding_completed ? "Complete" : "Incomplete"}</p></div></div><div className="mt-6 flex flex-wrap gap-3">{!profile?.phone_verified_at ? <a href="/verify-phone" className="inline-flex items-center gap-2 rounded-xl bg-[#D7F36A] px-4 py-3 text-xs font-extrabold text-[#172019]">Verify phone <ArrowUpRight size={14}/></a> : <button onClick={() => go("Profile")} className="inline-flex items-center gap-2 rounded-xl bg-[#D7F36A] px-4 py-3 text-xs font-extrabold text-[#172019]">Complete your profile <ArrowUpRight size={14}/></button>}<button onClick={() => go("Profile")} className="rounded-xl border border-[#dfe7e1] px-4 py-3 text-xs font-bold text-[#526258]">Review verification status</button></div></section>)}
           {section === "Overview" && <div className="mile-overview space-y-7">
             <section className="mile-welcome relative overflow-hidden rounded-[22px] bg-[#123D2B] text-white">
               <div className="pointer-events-none absolute -right-20 -top-28 h-80 w-80 rounded-full border-[42px] border-white/[.045]"/>
@@ -983,14 +997,18 @@ export default function DashboardWorkspace() {
             </section>
           </div>}
 
-          {section === "Profile" && <><div className="mb-7"><p className="text-xs font-bold text-[#25215C]">YOUR PROFILE</p><h2 className="workspace-page-title mt-2 text-4xl font-extrabold md:text-5xl">Freelancer profile</h2><div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><p className="mt-2 max-w-2xl text-sm leading-6 text-[#777d77]">Build a clear professional profile so MILE can understand your work, connect you with relevant people and tailor your growth guidance.</p>{profile?.id&&<a href={`/community/${profile.id}`} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-[#dfe7e1] bg-white px-4 py-2.5 text-xs font-bold text-[#344239] transition hover:border-[#168B56] hover:text-[#168B56] sm:self-auto"><ExternalLink size={14}/> Preview public profile</a>}</div></div><div className="max-w-5xl rounded-2xl border border-[#e9ece9] bg-white p-5 shadow-sm md:p-8"><div className="mb-6 grid gap-3 md:grid-cols-2">
+          {section === "Profile" && <><div className="mb-7"><p className="text-xs font-bold text-[#25215C]">YOUR PROFILE</p><h2 className="workspace-page-title mt-2 text-4xl font-extrabold md:text-5xl">Freelancer profile</h2><div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between"><p className="mt-2 max-w-2xl text-sm leading-6 text-[#777d77]">Build a clear professional profile so MILE can understand your work, connect you with relevant people and tailor your growth guidance.</p>{profile?.id&&<a href={`/community/${profile.id}`} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 self-start rounded-xl border border-[#dfe7e1] bg-white px-4 py-2.5 text-xs font-bold text-[#344239] transition hover:border-[#168B56] hover:text-[#168B56] sm:self-auto"><ExternalLink size={14}/> Preview public profile</a>}</div></div><div className="max-w-5xl rounded-2xl border border-[#e9ece9] bg-white p-5 shadow-sm md:p-8"><div className="mb-6 grid gap-3 md:grid-cols-3">
+              <div className="rounded-2xl border border-[#e3ebe5] bg-[#f8fbf8] p-5">
+                <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-extrabold uppercase tracking-[.12em] text-[#27352b]">Email verification</p><p className="mt-1 text-[11px] text-[#78847a]">Confirms your email address belongs to you.</p></div><span className={profile?.email_verified_at ? "rounded-full bg-[#e7f5df] px-3 py-1 text-[10px] font-bold text-[#356b27]" : "rounded-full bg-[#fff4dc] px-3 py-1 text-[10px] font-bold text-[#8a6416]"}>{profile?.email_verified_at ? "Verified" : "Required"}</span></div>
+                <p className="mt-3 text-[11px] text-[#59665d]">{profile?.email_verified_at ? "Your email address has been confirmed." : "Confirm your email address using the verification link sent by MILE."}</p>
+              </div>
               <div className="rounded-2xl border border-[#e3ebe5] bg-[#f8fbf8] p-5">
                 <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-extrabold uppercase tracking-[.12em] text-[#27352b]">Phone verification</p><p className="mt-1 text-[11px] text-[#78847a]">Confirms you control a reachable phone number.</p></div><span className={profile?.phone_verified_at ? "rounded-full bg-[#e7f5df] px-3 py-1 text-[10px] font-bold text-[#356b27]" : "rounded-full bg-[#fff4dc] px-3 py-1 text-[10px] font-bold text-[#8a6416]"}>{profile?.phone_verified_at ? "Verified" : "Required"}</span></div>{!profile?.phone_verified_at && <a href="/verify-phone" className="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-[#315B2A] underline">Verify your phone <ArrowUpRight size={12}/></a>}
                 {profile?.phone_verified_at && <p className="mt-3 text-[11px] text-[#59665d]">Your phone is verified and your account can access the member network.</p>}
               </div>
               <div className="rounded-2xl border border-[#e3ebe5] bg-[#f8fbf8] p-5">
                 <div className="flex items-center justify-between gap-3"><div><p className="text-xs font-extrabold uppercase tracking-[.12em] text-[#27352b]">Identity verification</p><p className="mt-1 text-[11px] text-[#78847a]">A separate check of your real-world identity.</p></div><span className="rounded-full bg-white px-3 py-1 text-[10px] font-bold text-[#59665d]">{profile?.identity_verification_status === "verified" ? "Verified" : profile?.identity_verification_status === "pending" ? "In review" : profile?.identity_verification_status === "rejected" ? "Needs attention" : "Not started"}</span></div>
-                <p className="mt-3 text-[11px] text-[#59665d]">You can complete this during onboarding or return to it later. It does not replace phone verification.</p>
+                <p className="mt-3 text-[11px] text-[#59665d]">{profile?.identity_verification_status === "verified" ? "Your identity has been confirmed by the verification process." : "Document verification is not available yet. MILE will enable NIN or international passport checks when a secure verification provider is connected. Do not send identity documents or numbers through profile messages."} This is separate from phone verification.</p>
               </div>
             </div><div className="mb-6 rounded-2xl border border-[#e3ebe5] bg-[#f8fbf8] p-5"><div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between"><div><p className="text-xs font-extrabold uppercase tracking-[.12em] text-[#27352b]">Profile strength</p><p className="mt-1 max-w-xl text-[11px] leading-5 text-[#78847a]">The stronger your profile, the better MILE can understand your skills, services and the kind of work or collaboration that fits you.</p></div><div className="shrink-0 text-left sm:text-right"><strong className="text-2xl text-[#00851e]">{profileCompletion}%</strong><p className="mt-0.5 text-[10px] font-semibold text-[#78847a]">complete</p></div></div><div className="mt-4 h-2 overflow-hidden rounded-full bg-[#e2ebe3]"><div className="h-full rounded-full bg-[#00A525] transition-all" style={{width:profileCompletion+"%"}}/></div><div className="mt-4 flex flex-col gap-2 border-t border-[#e3ebe5] pt-4 sm:flex-row sm:items-center sm:justify-between"><p className="text-[11px] text-[#59665d]">{missingProfileItems.length ? <>Next: <span className="font-bold">{missingProfileItems[0]}</span></> : <span className="font-bold text-[#087a27]">Your core profile is complete.</span>}</p><span className="text-[10px] font-semibold text-[#929992]">{profileChecklist.filter((item) => item.complete).length}/{profileChecklist.length} core details</span></div></div><div className="mb-8 overflow-hidden rounded-2xl border border-[#e3e7f0] bg-white shadow-[0_8px_28px_rgba(17,24,19,.05)]">
               <div className="relative">
