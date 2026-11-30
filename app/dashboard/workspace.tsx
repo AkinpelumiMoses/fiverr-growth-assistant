@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import CommunityPage from "@/app/community/page";
+import MileFirstVisitTour from "@/app/components/mile-first-visit-tour";
 import KeywordResearch from "@/app/dashboard/keyword-research";
 import CompetitorResearch from "@/app/dashboard/competitor-research";
 import { signOut } from "@/app/auth/actions";
@@ -14,7 +15,7 @@ import {
 } from "lucide-react";
 
 type Section = "Overview" | "Community" | "My Gigs" | "Gig Analyzer" | "Performance" | "Growth Plan" | "Profile" | "AI Growth Coach" | "Keyword Research" | "Competitor Research";
-type Profile = { availability_status: "open" | "limited" | "unavailable"; services_offered: string | null; looking_for: string | null; collaboration_interests: string[] | null; preferred_project_types: string[] | null; id: string; display_name: string | null; fiverr_username: string | null; seller_level: string | null; primary_niche: string | null; website_url: string | null; avatar_url: string | null; cover_image_url: string | null; bio: string | null; fiverr_profile_url: string | null; skills: string | null; experience_years: number | null; community_discoverable: boolean | null; onboarding_completed: boolean; work_platforms: string[] | null; upwork_profile_url: string | null; linkedin_url: string | null; other_work_url: string | null };
+type Profile = { availability_status: "open" | "limited" | "unavailable"; services_offered: string | null; looking_for: string | null; collaboration_interests: string[] | null; preferred_project_types: string[] | null; id: string; display_name: string | null; fiverr_username: string | null; seller_level: string | null; primary_niche: string | null; website_url: string | null; avatar_url: string | null; cover_image_url: string | null; bio: string | null; fiverr_profile_url: string | null; skills: string | null; experience_years: number | null; community_discoverable: boolean | null; onboarding_completed: boolean; work_platforms: string[] | null; upwork_profile_url: string | null; linkedin_url: string | null; other_work_url: string | null; platform_tour_completed?: boolean };
 type Gig = { id: string; title: string; description: string; tags: string[]; category: string | null; subcategory: string | null; starting_price: number | null; currency: string; status: "draft" | "active" | "paused"; gig_url: string | null };
 type Performance = { id: string; period_start: string; period_end: string; impressions: number; clicks: number; orders: number; revenue: number; currency: string; gig_id: string | null };
 type Task = { id: string; title: string; description: string; category: string; priority: "low" | "medium" | "high"; status: "pending" | "in_progress" | "completed" };
@@ -67,6 +68,18 @@ export default function DashboardWorkspace() {
   const [section, setSection] = useState<Section>("Overview");
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  useEffect(() => {
+    const handleTourNavigation = (event: Event) => {
+      const customEvent = event as CustomEvent<string>;
+      if (customEvent.detail === "Profile" || customEvent.detail === "Community") {
+        setSection(customEvent.detail);
+        setMobileOpen(false);
+      }
+    };
+    window.addEventListener("mile:navigate", handleTourNavigation);
+    return () => window.removeEventListener("mile:navigate", handleTourNavigation);
+  }, []);
+
   // Start each workspace section at the top instead of carrying over the previous scroll position.
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -90,6 +103,7 @@ export default function DashboardWorkspace() {
   const [notice, setNotice] = useState("");
   const [userEmail, setUserEmail] = useState("");
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [showFirstVisitTour, setShowFirstVisitTour] = useState(false);
   const [avatarUploading, setAvatarUploading] = useState(false);
   const [coverUploading, setCoverUploading] = useState(false);
   const [coverCropFile, setCoverCropFile] = useState<File | null>(null);
@@ -211,7 +225,7 @@ export default function DashboardWorkspace() {
       }
       setUserEmail(user.email ?? "");
       const [profileResult, privateProfileResult, gigsResult, performanceResult, tasksResult] = await Promise.all([
-        supabase.from("profiles").select("id,display_name,fiverr_username,seller_level,primary_niche,website_url,avatar_url,cover_image_url,bio,fiverr_profile_url,skills,experience_years,community_discoverable,onboarding_completed,work_platforms,upwork_profile_url,linkedin_url,other_work_url,availability_status,services_offered,looking_for,collaboration_interests,preferred_project_types").eq("id", user.id).maybeSingle(),
+        supabase.from("profiles").select("id,display_name,fiverr_username,seller_level,primary_niche,website_url,avatar_url,cover_image_url,bio,fiverr_profile_url,skills,experience_years,community_discoverable,onboarding_completed,platform_tour_completed,work_platforms,upwork_profile_url,linkedin_url,other_work_url,availability_status,services_offered,looking_for,collaboration_interests,preferred_project_types").eq("id", user.id).maybeSingle(),
         supabase.from("profile_private").select("ideal_client").eq("user_id", user.id).maybeSingle(),
         supabase.from("gigs").select("id,title,description,tags,category,subcategory,starting_price,currency,status,gig_url").eq("user_id", user.id).order("created_at", { ascending: false }),
         supabase.from("performance_entries").select("id,period_start,period_end,impressions,clicks,orders,revenue,currency,gig_id").eq("user_id", user.id).order("period_start", { ascending: false }),
@@ -222,6 +236,7 @@ export default function DashboardWorkspace() {
       if (failed) setNotice(failed.message);
       const p = profileResult.data as Profile | null;
       setProfile(p);
+      setShowFirstVisitTour(Boolean(p && !p.platform_tour_completed));
       setProfileForm({
         display_name: p?.display_name ?? (user.user_metadata?.full_name ?? ""),
         work_platforms: p?.work_platforms ?? [],
@@ -1183,6 +1198,8 @@ export default function DashboardWorkspace() {
         </>}
         <footer className="mt-10 flex flex-col justify-between gap-2 border-t border-[#e9ece9] py-5 text-[10px] text-[#929992] sm:flex-row"><span>MILE · Freelancer workspace</span><span>Guidance, not guarantees of rankings or orders.</span></footer>
       </div>
+      <a href="/explore" className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-[#dfe7d8] bg-white px-4 py-3 text-[10px] font-extrabold text-[#283a25] shadow-[0_8px_28px_rgba(17,30,18,.13)] transition hover:-translate-y-0.5 hover:border-[#9ab66b]" aria-label="Explore the MILE guide"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#eaf2dc] text-[#405d25]">?</span> Explore MILE</a>
+      {showFirstVisitTour && profile?.id && !loading && <MileFirstVisitTour userId={profile.id} onComplete={() => setShowFirstVisitTour(false)} />}
       {logoutConfirmOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#090B0F]/55 p-4 backdrop-blur-sm" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)setLogoutConfirmOpen(false);}}>
           <div role="dialog" aria-modal="true" aria-labelledby="logout-dialog-title" className="w-full max-w-[420px] rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-2xl">
