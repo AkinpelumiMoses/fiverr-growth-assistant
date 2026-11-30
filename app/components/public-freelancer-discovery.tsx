@@ -57,7 +57,6 @@ export default function PublicFreelancerDiscovery() {
         <Search size={19}/>
         <input value={search} onChange={event => { setSearch(event.target.value); setNiche(""); }} placeholder="Search freelancers, skills or services…" aria-label="Search freelancers, skills or services"/>
         {search && <button type="button" aria-label="Clear search" onClick={() => setSearch("")}><X size={17}/></button>}
-        <span>⌘ K</span>
       </div>
       <div className="mile-discovery-tags" aria-label="Popular niches">
         <span>EXPLORE BY NICHE</span>
