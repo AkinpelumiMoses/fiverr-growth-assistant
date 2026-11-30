@@ -23,12 +23,24 @@ export default function FreelancerProfilePage() {
     let active=true;
     (async()=>{
       const {data:{user}}=await supabase.auth.getUser();
-      if(!user){if(active){setError("Please sign in to view freelancer profiles.");setLoading(false);}return;}
-      const {data,error:queryError}=await supabase.from("profiles")
-        .select("id,display_name,fiverr_username,seller_level,primary_niche,avatar_url,cover_image_url,bio,fiverr_profile_url,skills,experience_years,website_url,work_platforms,upwork_profile_url,linkedin_url,other_work_url,community_discoverable,availability_status,services_offered,looking_for,collaboration_interests,preferred_project_types")
-        .eq("id",params.id).maybeSingle();
+      let data: Profile | null = null;
+      let queryError: { message: string } | null = null;
+      if (user) {
+        const result = await supabase.from("profiles")
+          .select("id,display_name,fiverr_username,seller_level,primary_niche,avatar_url,cover_image_url,bio,fiverr_profile_url,skills,experience_years,website_url,work_platforms,upwork_profile_url,linkedin_url,other_work_url,community_discoverable,availability_status,services_offered,looking_for,collaboration_interests,preferred_project_types")
+          .eq("id",params.id).maybeSingle();
+        queryError = result.error;
+        data = result.data as Profile | null;
+        if (data && data.id !== user.id && data.community_discoverable !== true) data = null;
+      } else {
+        const result = await supabase.rpc("search_public_freelancers", {
+          p_search: null, p_niche: null, p_profile_id: params.id, p_limit: 1
+        }).maybeSingle();
+        queryError = result.error;
+        data = result.data as Profile | null;
+      }
       if(!active)return;
-      if(queryError)setError(queryError.message);else if(!data)setError("This profile is unavailable.");else if(data.id !== user.id && data.community_discoverable !== true)setError("This profile is not available in the community.");else setProfile(data as Profile);
+      if(queryError)setError(queryError.message);else if(!data)setError("This profile is unavailable or is not publicly discoverable.");else setProfile(data);
       setLoading(false);
     })();
     return()=>{active=false;};
