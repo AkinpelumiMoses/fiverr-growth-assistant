@@ -116,22 +116,22 @@ export default function PublicFreelancerDiscovery() {
             const initials = (member.display_name || "M").split(/\s+/).slice(0,2).map(part => part[0]).join("").toUpperCase();
             const skillTags = (member.skills || member.services_offered || "").split(/[,|•\n]/).map(value => value.trim()).filter(Boolean).slice(0,3);
             return <article className="mile-discovery-card" key={member.id}>
-              <Link href={\`/community/\${member.id}\`} className="mile-discovery-card-cover" aria-label={\`View \${member.display_name || "freelancer"}'s profile\`}>
+              <Link href={`/community/${member.id}`} className="mile-discovery-card-cover" aria-label={`View ${member.display_name || "freelancer"}'s profile`}>
                 {member.cover_image_url ? <img src={member.cover_image_url} alt="" loading="lazy"/> : <span className="mile-discovery-cover-mark">MILE <i>MEMBER</i></span>}
                 <span className="mile-discovery-cover-arrow"><ArrowUpRight size={17}/></span>
               </Link>
               <div className="mile-discovery-card-body">
                 <div className="mile-discovery-card-identity">
-                  <div className="mile-discovery-avatar">{member.avatar_url ? <img src={member.avatar_url} alt={\`\${member.display_name || "Freelancer"} profile\`} loading="lazy"/> : initials}</div>
+                  <div className="mile-discovery-avatar">{member.avatar_url ? <img src={member.avatar_url} alt={`${member.display_name || "Freelancer"} profile`} loading="lazy"/> : initials}</div>
                   <span className={member.availability_status === "open" ? "mile-member-status is-open" : "mile-member-status"}><i/>{member.availability_status === "open" ? "Open to work" : member.availability_status === "limited" ? "Limited availability" : "MILE member"}</span>
                 </div>
                 <h3>{member.display_name || "MILE freelancer"}</h3>
                 <p className="mile-discovery-niche">{member.primary_niche || "Independent freelancer"}</p>
                 <p className="mile-discovery-bio">{member.bio || member.services_offered || member.skills || "Visit this profile to learn more about their work and experience."}</p>
-                {skillTags.length > 0 && <div className="mile-discovery-skill-tags">{skillTags.map((tag,index)=><span key={\`\${tag}-\${index}\`}>{tag}</span>)}</div>}
+                {skillTags.length > 0 && <div className="mile-discovery-skill-tags">{skillTags.map((tag,index)=><span key={`${tag}-${index}`}>{tag}</span>)}</div>}
                 <div className="mile-discovery-card-footer">
                   {typeof member.experience_years === "number" && member.experience_years > 0 ? <span>{member.experience_years}+ years experience</span> : <span>Independent professional</span>}
-                  <Link href={\`/community/\${member.id}\`}>View profile <ArrowRight size={14}/></Link>
+                  <Link href={`/community/${member.id}`}>View profile <ArrowRight size={14}/></Link>
                 </div>
               </div>
             </article>;
