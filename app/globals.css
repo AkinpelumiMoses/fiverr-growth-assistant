@@ -3474,3 +3474,10 @@ body{background:var(--page);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
   .mile-home .mile-hero-immersive .mile-text-link-light svg{transition:none}
 }
+
+/* Desktop hero breathing room below the navigation. */
+@media (min-width:761px){
+  .mile-home .mile-hero-immersive-content{
+    transform:translateY(42px);
+  }
+}
