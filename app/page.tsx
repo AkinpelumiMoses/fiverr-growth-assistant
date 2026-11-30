@@ -111,8 +111,8 @@ export default function Home() {
           <div className="mile-hero-copy mile-hero-immersive-copy">
             <p className="mile-eyebrow mile-eyebrow-light">A network for independent work</p>
             <h1 id="mile-hero-title">
-              Your next opportunity<br className="mile-hero-desktop-break" />
-              could be one <em>connection</em><br className="mile-hero-desktop-break" />
+              Your next opportunity{" "}<br className="mile-hero-desktop-break" />
+              could be one <em>connection</em><br className="mile-hero-desktop-break" />{" "}
               away.
             </h1>
             <p className="mile-hero-description">
