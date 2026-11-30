@@ -7,10 +7,11 @@ import { ArrowLeft, ArrowRight, Compass, Handshake, MessageCircle, Sparkles, Use
 const tourSteps = [
   { label: "WELCOME TO MILE", title: "Every step has a purpose.", body: "MILE is a network for freelancers to meet people, share opportunities, learn from one another and keep good work moving. This short tour will show you where to begin.", icon: Sparkles },
   { label: "YOUR PROFESSIONAL IDENTITY", title: "Start with your profile.", body: "Introduce your work, add your skills and services, and tell people what kind of opportunities or collaboration you are open to. You control whether your profile appears in public discovery.", icon: Users },
-  { label: "FIND YOUR PEOPLE", title: "Discover the network.", body: "Explore freelancers by niche, skills and services. Look for people whose experience complements yours, not only people who do exactly what you do.", icon: Compass },
+  { label: "FIND YOUR PEOPLE", title: "Discover the network.", body: "Explore freelancers by niche, skills and services. Look for people whose experience complements yours, not only people who do exactly what you do. Dedicated connection requests are also taking shape as the next layer of the MILE network.", icon: Compass },
   { label: "BE PART OF THE CONVERSATION", title: "Community is where ideas move.", body: "Share useful lessons, ask questions, discuss challenges and learn from other people building independent careers.", icon: Users },
   { label: "KEEP THE CONVERSATION GOING", title: "Make room for collaboration.", body: "Use private messages to discuss an introduction, a project or a possible way to work together. Be clear, respectful and thoughtful with every connection.", icon: MessageCircle },
-  { label: "YOUR NEXT MOVE", title: "Build progress one step at a time.", body: "Use your workspace, Growth Plan and AI Growth Coach to organise your services, review what is happening and decide what to improve next. You do not have to do everything today.", icon: Handshake },
+  { label: "FIND OPPORTUNITIES", title: "See where your skills can go.", body: "Explore projects and collaboration opportunities shared by the community. Read the brief, understand what is needed and decide whether it is right for you.", icon: Handshake },
+  { label: "YOUR NEXT MOVE", title: "Build progress one step at a time.", body: "Use your services workspace, performance tracking, Growth Plan, Gig Analyzer, research tools and AI Growth Coach to organise your work and decide what to improve next. You do not have to do everything today.", icon: Handshake },
 ];
 
 export default function MileFirstVisitTour({ userId, onComplete }: { userId: string; onComplete: () => void }) {
