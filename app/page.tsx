@@ -109,7 +109,6 @@ export default function Home() {
             {navigation.map(([label, href]) => (
               <a key={href} href={href} onClick={() => setMenuOpen(false)}>{label}</a>
             ))}
-            <a href="#discover-freelancers" onClick={() => setMenuOpen(false)}>Find freelancers</a>
             <Link href="/login" onClick={() => setMenuOpen(false)}>Log in</Link>
             <Link href="/signup" className="mile-mobile-join" onClick={() => setMenuOpen(false)}>
               Join MILE <ArrowRight size={15} />
