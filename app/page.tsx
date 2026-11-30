@@ -6,10 +6,10 @@ import { ArrowRight, BookOpen, Compass, Menu, Route, Users, X } from "lucide-rea
 import PublicFreelancerDiscovery from "./components/public-freelancer-discovery";
 
 const navigation = [
-  ["Find people", "#discover-freelancers", Users],
-  ["The MILE guide", "/explore", BookOpen],
-  ["How it works", "#how-it-works", Route],
-  ["Our approach", "#our-approach", Compass],
+  { label: "Find people", href: "#discover-freelancers", Icon: Users },
+  { label: "The MILE guide", href: "/explore", Icon: BookOpen },
+  { label: "How it works", href: "#how-it-works", Icon: Route },
+  { label: "Our approach", href: "#our-approach", Icon: Compass },
 ];
 
 const pillars = [
@@ -65,7 +65,7 @@ export default function Home() {
           </Link>
 
           <nav className="mile-desktop-nav" aria-label="Main navigation">
-            {navigation.map(([label, href, Icon]) => (
+            {navigation.map(({ label, href, Icon }) => (
               <a key={href} href={href} className="mile-nav-link">
                 <Icon size={14} strokeWidth={1.8} aria-hidden="true" />
                 <span>{label}</span>
@@ -92,7 +92,7 @@ export default function Home() {
 
         {menuOpen && (
           <div className="mile-mobile-menu" role="dialog" aria-label="Mobile navigation">
-            {navigation.map(([label, href, Icon]) => (
+            {navigation.map(({ label, href, Icon }) => (
               <a key={href} href={href} className="mile-mobile-nav-link" onClick={() => setMenuOpen(false)}>
                 <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
                 <span>{label}</span>
