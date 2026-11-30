@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ArrowRight, Menu, X } from "lucide-react";
+import PublicFreelancerDiscovery from "./components/public-freelancer-discovery";
 
 const navigation = [
   ["The idea", "#the-idea"],
@@ -211,6 +212,8 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <PublicFreelancerDiscovery />
 
       <section className="mile-network-section">
         <div className="mile-network-intro">
