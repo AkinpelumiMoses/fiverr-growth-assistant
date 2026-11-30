@@ -12,16 +12,6 @@ const navigation = [
   ["Our approach", "#our-approach"],
 ];
 
-const browseCategories = [
-  "Creative & Design",
-  "Software & Web",
-  "AI & Data",
-  "Marketing",
-  "Writing & Content",
-  "Business Support",
-  "Video & Motion",
-];
-
 const pillars = [
   {
     number: "01",
@@ -89,14 +79,6 @@ export default function Home() {
             <img src="/mile-logo.png" alt="MILE — Every step has a purpose" className="mile-brand-logo" />
           </Link>
 
-          <div className="mile-header-discovery">
-            <a href="#discover-freelancers" aria-label="Jump to freelancer discovery">
-              <span className="mile-header-search-mark">⌕</span>
-              <span>Find people, skills and opportunities</span>
-              <span className="mile-header-search-enter">Explore <ArrowRight size={13} /></span>
-            </a>
-          </div>
-
           <nav className="mile-desktop-nav" aria-label="Main navigation">
             {navigation.map(([label, href]) => (
               <a key={href} href={href}>{label}</a>
@@ -131,14 +113,6 @@ export default function Home() {
             </Link>
           </div>
         )}
-        <nav className="mile-category-nav" aria-label="Explore work categories">
-          <div className="mile-category-nav-inner">
-            <span className="mile-category-nav-label">Explore by field</span>
-            {browseCategories.map((category) => (
-              <a key={category} href="#discover-freelancers">{category}<ArrowRight size={11} /></a>
-            ))}
-          </div>
-        </nav>
       </header>
 
       <section className="mile-hero" aria-labelledby="mile-hero-title">
