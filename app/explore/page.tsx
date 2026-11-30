@@ -1,0 +1,24 @@
+import Link from "next/link";
+import { ArrowLeft, ArrowRight, Compass, Users, Handshake, MessageCircle, BriefcaseBusiness, TrendingUp, Bot, UserRound, ShieldCheck } from "lucide-react";
+
+const areas = [
+  { icon: UserRound, number: "01", title: "Your profile", status: "Available", text: "Create a clear professional introduction. Add your niche, skills, services, experience, portfolio links and what kind of work or collaboration you are open to. You decide whether your profile is discoverable.", action: "Set up your profile", href: "/dashboard" },
+  { icon: Users, number: "02", title: "Community", status: "Available", text: "Join conversations with other freelancers. Share useful lessons, ask questions, discuss your work and learn from people building independent careers.", action: "Visit Community", href: "/community" },
+  { icon: Compass, number: "03", title: "Discover freelancers", status: "Available", text: "Explore member profiles by niche, skills and services. Look beyond your own speciality and find people whose expertise could complement yours.", action: "Discover people", href: "/community" },
+  { icon: MessageCircle, number: "04", title: "Messaging", status: "Available", text: "Start a private conversation with another member to discuss an introduction, a question or a possible collaboration. Keep conversations respectful and clear.", action: "Open messages", href: "/messages" },
+  { icon: BriefcaseBusiness, number: "05", title: "Services and gig workspace", status: "Available", text: "Organise the services you offer, keep useful details in one place and review the offers you are working to improve.", action: "Open workspace", href: "/dashboard" },
+  { icon: TrendingUp, number: "06", title: "Performance and Growth Plan", status: "Available", text: "Record performance information, review changes over time and turn what you learn into practical next steps. Your plan helps you focus on improvements rather than guesswork.", action: "View Growth Plan", href: "/dashboard" },
+  { icon: Bot, number: "07", title: "AI Growth Coach", status: "Available", text: "Use the coach to think through your positioning, services, performance and next actions. Treat its suggestions as guidance to evaluate, not guaranteed outcomes.", action: "Meet your coach", href: "/dashboard" },
+  { icon: Handshake, number: "08", title: "Connections and collaboration", status: "Being developed", text: "MILE is building toward a clearer connection-request experience so members can express interest, accept introductions and build professional relationships. Some connection controls are not available yet.", action: "Explore the network", href: "/community" },
+];
+
+export default function ExploreMilePage() {
+  return <main className="mile-guide-page">
+    <header className="mile-guide-header"><Link href="/" className="mile-guide-logo"><img src="/mile-logo.png" alt="MILE"/></Link><Link href="/login">Log in <ArrowRight size={14}/></Link></header>
+    <section className="mile-guide-hero"><p>THE MILE FIELD GUIDE</p><h1>Find your way.<br/><em>Make your next move.</em></h1><span>MILE is a network for freelancers to connect, share opportunities, learn from one another and keep moving forward. This guide explains what you can do here and where to begin.</span><div><Link href="/signup" className="mile-guide-cta">Join MILE <ArrowRight size={16}/></Link><Link href="/#discover-freelancers" className="mile-guide-secondary">Meet the community</Link></div></section>
+    <section className="mile-guide-principle"><span>THE MILE PRINCIPLE</span><h2>Assess. Improve. Connect.<br/>Act. Measure. Repeat.</h2><p>Progress is rarely one big leap. It is a series of purposeful steps—supported by useful tools, honest learning and the people you meet along the way.</p></section>
+    <section className="mile-guide-content"><div className="mile-guide-section-title"><p>EXPLORE THE PLATFORM</p><h2>Everything has a place.</h2><span>Here is what you can find inside MILE today, and what is still taking shape.</span></div><div className="mile-guide-grid">{areas.map(({icon:Icon,number,title,status,text,action,href})=><article className="mile-guide-card" key={number}><div className="mile-guide-card-top"><span>{number}</span><Icon size={20}/></div><div className="mile-guide-card-status">{status}</div><h3>{title}</h3><p>{text}</p><Link href={href}>{action} <ArrowRight size={14}/></Link></article>)}</div></section>
+    <section className="mile-guide-bottom"><ShieldCheck size={22}/><div><h2>Your profile. Your choice.</h2><p>Only share details you are comfortable making visible. Public discovery is opt-in, and MILE should be a place where members treat one another’s time, work and information with respect.</p></div></section>
+    <footer className="mile-guide-footer"><Link href="/">← Back to MILE</Link><span>EVERY STEP HAS A PURPOSE.</span><Link href="/signup">Take your next step <ArrowRight size={14}/></Link></footer>
+  </main>;
+}
