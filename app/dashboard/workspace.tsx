@@ -20,10 +20,11 @@ type Gig = { id: string; title: string; description: string; tags: string[]; cat
 type Performance = { id: string; period_start: string; period_end: string; impressions: number; clicks: number; orders: number; revenue: number; currency: string; gig_id: string | null };
 type Task = { id: string; title: string; description: string; category: string; priority: "low" | "medium" | "high"; status: "pending" | "in_progress" | "completed" };
 
-const navigationGroups: { title: string; items: { label: Section; icon: typeof LayoutDashboard }[] }[] = [
-  { title: "Workspace", items: [{ label: "Overview", icon: LayoutDashboard }, { label: "My Gigs", icon: BriefcaseBusiness }, { label: "Performance", icon: ChartNoAxesCombined }] },
+const navigationGroups: { title: string; items: { label: Section; displayLabel?: string; icon: typeof LayoutDashboard }[] }[] = [
+  { title: "Workspace", items: [{ label: "Overview", icon: LayoutDashboard }] },
   { title: "Discover", items: [{ label: "Community", icon: Users }] },
-  { title: "Grow", items: [{ label: "Growth Plan", icon: Target }, { label: "AI Growth Coach", icon: Bot }, { label: "Gig Analyzer", icon: FileSearch }, { label: "Keyword Research", icon: Search }, { label: "Competitor Research", icon: Activity }] },
+  { title: "Fiverr Tools", items: [{ label: "My Gigs", icon: BriefcaseBusiness }, { label: "Performance", displayLabel: "Gig Performance", icon: ChartNoAxesCombined }, { label: "Gig Analyzer", icon: FileSearch }, { label: "Keyword Research", icon: Search }, { label: "Competitor Research", icon: Activity }] },
+  { title: "Grow", items: [{ label: "Growth Plan", icon: Target }, { label: "AI Growth Coach", icon: Bot }] },
 ];
 
 const starterTasks = [
@@ -893,7 +894,7 @@ export default function DashboardWorkspace() {
       <nav aria-label="Main navigation" className="workspace-nav-scroll min-h-0 flex-1 space-y-6 overflow-y-auto pb-3">
         {navigationGroups.map(group=><div key={group.title}>
           <p className="mb-2.5 px-3 text-[9px] font-extrabold uppercase tracking-[.16em] text-[#87958A]">{group.title}</p>
-          <div className="space-y-1">{group.items.map(item=>{const Icon=item.icon;const active=section===item.label;return <button key={item.label} title={undefined} aria-label={item.label} aria-current={active?"page":undefined} onClick={()=>go(item.label)} className={`mile-sidebar-link group relative flex min-h-[43px] w-full items-center gap-3 px-3 rounded-lg text-left text-[12px] font-semibold transition-colors duration-150 ${active?"mile-sidebar-active text-[#111512]":"text-[#C1CCC3] hover:bg-[#202A23] hover:text-white"}`}><Icon size={17} strokeWidth={1.9} className={active?"text-[#111512]":"text-[#B8C3BA] group-hover:text-white"}/><><span className="min-w-0 flex-1">{item.label}</span>{item.label==="AI Growth Coach"&&<span className="rounded-md border border-[#D7F36A] bg-[#D7F36A] px-1.5 py-0.5 text-[9px] font-extrabold text-[#111512]">AI</span>}</></button>})}</div>
+          <div className="space-y-1">{group.items.map(item=>{const Icon=item.icon;const active=section===item.label;return <button key={item.label} title={undefined} aria-label={item.label} aria-current={active?"page":undefined} onClick={()=>go(item.label)} className={`mile-sidebar-link group relative flex min-h-[43px] w-full items-center gap-3 px-3 rounded-lg text-left text-[12px] font-semibold transition-colors duration-150 ${active?"mile-sidebar-active text-[#111512]":"text-[#C1CCC3] hover:bg-[#202A23] hover:text-white"}`}><Icon size={17} strokeWidth={1.9} className={active?"text-[#111512]":"text-[#B8C3BA] group-hover:text-white"}/><><span className="min-w-0 flex-1">{item.displayLabel ?? item.label}</span>{item.label==="AI Growth Coach"&&<span className="rounded-md border border-[#D7F36A] bg-[#D7F36A] px-1.5 py-0.5 text-[9px] font-extrabold text-[#111512]">AI</span>}</></button>})}</div>
         </div>)}
         <div className="border-t border-[#303B33] pt-4">
           <p className="mb-2.5 px-3 text-[9px] font-extrabold uppercase tracking-[.16em] text-[#87958A]">Connect</p>
