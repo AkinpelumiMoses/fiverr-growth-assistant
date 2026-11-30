@@ -7,6 +7,7 @@ import PublicFreelancerDiscovery from "./components/public-freelancer-discovery"
 
 const navigation = [
   ["The idea", "#the-idea"],
+  ["Explore MILE", "/explore"],
   ["What MILE does", "#what-mile-does"],
   ["How it works", "#how-it-works"],
   ["Our approach", "#our-approach"],
@@ -309,6 +310,7 @@ export default function Home() {
           </div>
           <div className="mile-footer-column">
             <h3>Get started</h3>
+            <Link href="/explore">Explore MILE Guide</Link>
             <Link href="/signup">Join the community</Link>
             <Link href="/login">Log in</Link>
           </div>
