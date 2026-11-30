@@ -3326,8 +3326,8 @@ body{background:var(--page);color:var(--ink)}
 /* MILE immersive homepage hero — single image, near-full-screen composition. */
 .mile-home .mile-hero-immersive{
   min-height:0!important;
-  height:min(86svh,820px)!important;
   height:min(86vh,820px)!important;
+  height:min(86svh,820px)!important;
   max-height:820px;
   background:#101a16!important;
   align-items:center!important;
@@ -3420,8 +3420,8 @@ body{background:var(--page);color:var(--ink)}
 }
 @media(max-width:760px){
   .mile-home .mile-hero-immersive{
-    height:78svh!important;
     height:78vh!important;
+    height:78svh!important;
     min-height:620px!important;
     max-height:760px;
   }
