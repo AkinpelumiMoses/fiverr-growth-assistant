@@ -2832,3 +2832,70 @@ body{background:var(--page);color:var(--ink)}
 @media(prefers-reduced-motion:reduce){
  .mile-home .mile-desktop-nav a:after{transition:none!important}
 }
+
+
+/* Field guide polish: make the brand mark legible and turn the platform map into tactile feature cards */
+.mile-guide-header{min-height:78px;background:#fff!important}
+.mile-guide-logo{display:inline-flex;align-items:center;justify-content:center;padding:8px 14px;border-radius:10px;background:#142219;box-shadow:0 5px 14px rgba(15,29,17,.12)}
+.mile-guide-logo img{display:block;width:112px;height:38px;object-fit:contain}
+.mile-guide-header-cta{color:#fff!important;background:#17251a!important;min-height:42px;padding:0 17px!important;box-shadow:0 5px 13px rgba(17,34,19,.12);transition:background .18s,transform .18s}
+.mile-guide-header-cta svg{color:#d7f36a!important}
+.mile-guide-header-cta:hover{background:#2b402c!important;transform:translateY(-1px)}
+.mile-guide-content{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 92% 6%,rgba(181,214,123,.13),transparent 29%),#f5f7f1}
+.mile-guide-section-title h2{max-width:720px}
+.mile-guide-total{box-shadow:0 8px 22px rgba(26,43,25,.05)}
+.mile-guide-total strong{font-size:32px}
+.mile-guide-group{margin-top:42px}
+.mile-guide-group-title{margin-bottom:17px}
+.mile-guide-group-title span{color:#526b39;font-size:9px}
+.mile-guide-group-title i{background:linear-gradient(90deg,#d8e2ce,transparent)}
+.mile-guide-grid{gap:17px}
+.mile-guide-card{
+  min-height:270px;padding:24px 25px 21px;overflow:hidden;
+  border:1px solid #e1e8dc;border-radius:17px;
+  background:linear-gradient(145deg,#fff 0%,#fff 65%,#f7faf3 100%);
+  box-shadow:0 8px 22px rgba(27,44,26,.045);
+  transition:transform .24s,border-color .24s,box-shadow .24s;
+}
+.mile-guide-card:before{position:absolute;content:"";left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#b7df4a,rgba(183,223,74,0));opacity:.85}
+.mile-guide-card:after{position:absolute;content:"";right:-45px;top:68px;width:145px;height:145px;border:1px solid rgba(121,155,78,.09);border-radius:50%;box-shadow:0 0 0 17px rgba(121,155,78,.025),0 0 0 35px rgba(121,155,78,.018);pointer-events:none}
+.mile-guide-card:hover{transform:translateY(-5px);border-color:#c9d9b9;box-shadow:0 20px 42px rgba(28,47,27,.09)}
+.mile-guide-card-top{position:relative;z-index:1;min-height:46px}
+.mile-guide-card-top>span{color:#8a9680;font-size:9px;letter-spacing:.16em}
+.mile-guide-card-top svg{
+  position:relative;isolation:isolate;display:grid;place-items:center;
+  width:49px;height:49px;padding:12px;border-radius:14px;
+  background:linear-gradient(145deg,#f7fbeF 0%,#dcebc9 100%);
+  color:#45642d;filter:drop-shadow(0 7px 5px rgba(57,82,38,.13));
+  box-shadow:inset 1px 1px 0 rgba(255,255,255,.95),inset -2px -3px 5px rgba(74,105,47,.12),0 4px 0 #c5d8ad,0 7px 13px rgba(42,65,32,.08);
+  transform:translateY(-2px);
+}
+.mile-guide-card:nth-child(4n+2) .mile-guide-card-top svg{background:linear-gradient(145deg,#f5f8ff,#dce6f7);color:#42618c;box-shadow:inset 1px 1px 0 #fff,inset -2px -3px 5px rgba(66,97,140,.12),0 4px 0 #c6d4e9,0 7px 13px rgba(42,65,32,.08)}
+.mile-guide-card:nth-child(4n+3) .mile-guide-card-top svg{background:linear-gradient(145deg,#fff8ed,#f4e2c6);color:#92652d;box-shadow:inset 1px 1px 0 #fff,inset -2px -3px 5px rgba(146,101,45,.12),0 4px 0 #e5d0ae,0 7px 13px rgba(42,65,32,.08)}
+.mile-guide-card:nth-child(4n) .mile-guide-card-top svg{background:linear-gradient(145deg,#f9f1fb,#eadcf1);color:#80558e;box-shadow:inset 1px 1px 0 #fff,inset -2px -3px 5px rgba(128,85,142,.12),0 4px 0 #dac8e2,0 7px 13px rgba(42,65,32,.08)}
+.mile-guide-card-status{position:relative;z-index:1;margin-top:20px;padding:6px 10px;border:1px solid #e0ebd4;border-radius:99px;background:#f0f7e8;color:#527431;font-size:8px}
+.mile-guide-card-status.is-building{border-color:#eee3c9;background:#fbf5e8;color:#946c2e}
+.mile-guide-card h3{position:relative;z-index:1;margin-top:13px;font-size:18px;letter-spacing:-.04em}
+.mile-guide-card>p{position:relative;z-index:1;min-height:65px;margin:9px 0 18px;color:#707d6b;font-size:10px;line-height:1.9}
+.mile-guide-card>a{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:space-between;gap:12px;min-height:39px;padding:0 13px;border:1px solid #dfe8d6;border-radius:8px;background:#f7faf3;color:#3d5c2b;font-size:9px;font-weight:850;transition:background .18s,border-color .18s,transform .18s}
+.mile-guide-card>a svg{transition:transform .18s}
+.mile-guide-card>a:hover{border-color:#c6d9b4;background:#edf5e4;transform:translateY(-1px)}
+.mile-guide-card>a:hover svg{transform:translateX(3px)}
+.mile-guide-bottom{box-shadow:0 9px 25px rgba(36,60,29,.045)}
+@media(min-width:1100px){.mile-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px}.mile-guide-card{min-height:255px}}
+@media(max-width:850px){.mile-guide-header{grid-template-columns:1fr auto;gap:14px;padding:14px 22px}.mile-guide-header nav{display:none}.mile-guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mile-guide-card{min-height:275px}}
+@media(max-width:640px){
+ .mile-guide-header{min-height:68px;padding:12px 16px}
+ .mile-guide-logo{padding:6px 10px;border-radius:8px}
+ .mile-guide-logo img{width:100px;height:34px}
+ .mile-guide-header-cta{min-height:39px;padding:0 13px!important;font-size:9px}
+ .mile-guide-content{padding:58px 17px}
+ .mile-guide-section-title{gap:14px}
+ .mile-guide-section-title h2{font-size:clamp(32px,9vw,43px)}
+ .mile-guide-group{margin-top:33px}
+ .mile-guide-grid{grid-template-columns:1fr;gap:13px}
+ .mile-guide-card{min-height:0;padding:21px 20px 18px}
+ .mile-guide-card>p{min-height:0;margin-bottom:17px}
+ .mile-guide-card>a{width:100%;justify-content:space-between}
+}
+@media(prefers-reduced-motion:reduce){.mile-guide-card,.mile-guide-card>a,.mile-guide-card>a svg,.mile-guide-header-cta{transition:none}}
