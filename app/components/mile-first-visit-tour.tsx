@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { ArrowLeft, ArrowRight, Compass, Handshake, MessageCircle, Users, BriefcaseBusiness, TrendingUp, X } from "lucide-react";
 
@@ -19,6 +19,28 @@ export default function MileFirstVisitTour({ userId, onComplete }: { userId: str
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState("");
   const supabase = useMemo(() => createClient(), []);
+  const dialogRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const dialog = dialogRef.current;
+    dialog?.querySelector<HTMLElement>("button:not([disabled])")?.focus();
+    const trapFocus = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || !dialog) return;
+      const focusable = Array.from(dialog.querySelectorAll<HTMLElement>("button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex=\"-1\"])")).filter(element => element.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener("keydown", trapFocus);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", trapFocus);
+    };
+  }, []);
   const current = tourSteps[step];
   const Icon = current.icon;
 
@@ -36,7 +58,7 @@ export default function MileFirstVisitTour({ userId, onComplete }: { userId: str
   }
 
   return <div className="mile-tour-backdrop" role="presentation">
-    <section role="dialog" aria-modal="true" aria-labelledby="mile-tour-title" aria-describedby="mile-tour-description" className="mile-tour-card">
+    <section ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="mile-tour-title" aria-describedby="mile-tour-description" className="mile-tour-card">
       <aside className="mile-tour-rail">
         <div className="mile-tour-brand"><span className="mile-tour-brand-mark">M</span><span>MILE<small>EVERY STEP HAS A PURPOSE</small></span></div>
         <div className="mile-tour-rail-copy"><span>YOUR FIRST STEPS</span><h2>A clearer way to move forward.</h2><p>Get familiar with the people, spaces and tools that make up MILE.</p></div>
