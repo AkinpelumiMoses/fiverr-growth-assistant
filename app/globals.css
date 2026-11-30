@@ -3475,9 +3475,13 @@ body{background:var(--page);color:var(--ink)}
   .mile-home .mile-hero-immersive .mile-text-link-light svg{transition:none}
 }
 
-/* Desktop hero breathing room below the navigation. */
+/* Desktop hero breathing room above and below the immersive content. */
 @media (min-width:761px){
+  .mile-home .mile-hero-immersive{
+    height:min(90vh,900px)!important;
+    max-height:900px;
+  }
   .mile-home .mile-hero-immersive-content{
-    transform:translateY(42px);
+    transform:none;
   }
 }
