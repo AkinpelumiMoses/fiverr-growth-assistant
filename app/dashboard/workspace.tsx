@@ -68,18 +68,6 @@ export default function DashboardWorkspace() {
   const [section, setSection] = useState<Section>("Overview");
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  useEffect(() => {
-    const handleTourNavigation = (event: Event) => {
-      const customEvent = event as CustomEvent<string>;
-      if (customEvent.detail === "Profile" || customEvent.detail === "Community") {
-        setSection(customEvent.detail);
-        setMobileOpen(false);
-      }
-    };
-    window.addEventListener("mile:navigate", handleTourNavigation);
-    return () => window.removeEventListener("mile:navigate", handleTourNavigation);
-  }, []);
-
   // Start each workspace section at the top instead of carrying over the previous scroll position.
   useEffect(() => {
     window.scrollTo(0, 0);
