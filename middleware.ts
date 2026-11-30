@@ -36,7 +36,7 @@ export async function middleware(request: NextRequest) {
     const { data: profile } = await supabase.from("profiles")
       .select("phone_verified_at").eq("id", userId).maybeSingle();
 
-    if (!profile?.phone_verified_at && pathname !== "/verify-phone") {
+    if (process.env.MILE_PHONE_VERIFICATION_ENABLED === "true" && !profile?.phone_verified_at && pathname !== "/verify-phone") {
       const verifyUrl = request.nextUrl.clone();
       verifyUrl.pathname = "/verify-phone";
       verifyUrl.search = "";
