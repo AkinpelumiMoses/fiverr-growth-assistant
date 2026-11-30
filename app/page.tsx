@@ -150,6 +150,8 @@ export default function Home() {
         </div>
       </section>
 
+      <PublicFreelancerDiscovery />
+
       <section id="the-idea" className="mile-founder-section">
         <div className="mile-founder-layout">
           <div className="mile-founder-image-column">
@@ -215,9 +217,7 @@ export default function Home() {
         </div>
       </section>
 
-      <PublicFreelancerDiscovery />
-
-      <section className="mile-network-section">
+            <section className="mile-network-section">
         <div className="mile-network-intro">
           <p className="mile-eyebrow mile-eyebrow-light">MORE THAN A DIRECTORY</p>
           <h2>A network that<br /><em>works around people.</em></h2>
