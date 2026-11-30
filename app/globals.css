@@ -3252,3 +3252,63 @@ body{background:var(--page);color:var(--ink)}
   .mile-discovery-niche { font-size: 8px !important; }
   .mile-member-status { font-size: 6.5px !important; padding: 4px 5px !important; }
 }
+
+
+/* Final mobile discovery search containment: keep every control inside the white panel. */
+@media (max-width: 760px) {
+  .mile-discovery-search-wrap,
+  .mile-discovery-searchbar {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .mile-discovery-searchbar {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 48px !important;
+    grid-template-areas: "query query" "specialty submit" !important;
+    column-gap: 8px !important;
+    row-gap: 9px !important;
+    padding: 10px !important;
+    overflow: visible !important;
+  }
+  .mile-discovery-searchbar > input {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    grid-area: query !important;
+  }
+  .mile-discovery-search-icon {
+    left: 21px !important;
+    top: 27px !important;
+  }
+  .mile-specialty-trigger {
+    box-sizing: border-box !important;
+    grid-area: specialty !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+  .mile-discovery-submit {
+    box-sizing: border-box !important;
+    grid-area: submit !important;
+    justify-self: end !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    max-width: 48px !important;
+    height: 54px !important;
+    min-height: 54px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  .mile-discovery-submit span { display: none !important; }
+  .mile-discovery-submit svg { display: block !important; width: 21px !important; height: 21px !important; }
+}
+@media (max-width: 420px) {
+  .mile-discovery-searchbar { grid-template-columns: minmax(0, 1fr) 44px !important; padding: 9px !important; }
+  .mile-discovery-submit { width: 44px !important; min-width: 44px !important; max-width: 44px !important; height: 52px !important; min-height: 52px !important; }
+}
