@@ -39,13 +39,6 @@ const pillars = [
   },
 ];
 
-const heroImages = [
-  "https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=2200&q=88",
-  "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2200&q=88",
-  "https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=2200&q=88",
-  "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=2200&q=88",
-];
-
 const steps = [
   ["01", "Set up your profile", "Tell the community what you do, what you are good at and where you can contribute."],
   ["02", "Explore the network", "Find people, skills and opportunities across different areas of independent work."],
@@ -55,14 +48,6 @@ const steps = [
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [heroIndex, setHeroIndex] = useState(0);
-
-  useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) return;
-    const interval = window.setInterval(() => setHeroIndex((current) => (current + 1) % heroImages.length), 6500);
-    return () => window.clearInterval(interval);
-  }, []);
 
   useEffect(() => {
     const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setMenuOpen(false); };
@@ -115,36 +100,34 @@ export default function Home() {
         )}
       </header>
 
-      <section className="mile-hero" aria-labelledby="mile-hero-title">
-        <div className="mile-hero-image" role="img" aria-label="Freelancers collaborating and building together">{heroImages.map((src, index) => <div key={src} className={`mile-hero-slide${heroIndex === index ? " is-active" : ""}`} style={{ backgroundImage: `url("${src}")` }} aria-hidden="true" />)}</div>
-        <div className="mile-hero-shade" />
-        <div className="mile-hero-content">
-          <div className="mile-hero-copy">
+      <section className="mile-hero mile-hero-immersive" aria-labelledby="mile-hero-title">
+        <div
+          className="mile-hero-image mile-hero-still"
+          role="img"
+          aria-label="A small group of freelancers collaborating around a laptop"
+        />
+        <div className="mile-hero-shade" aria-hidden="true" />
+        <div className="mile-hero-content mile-hero-immersive-content">
+          <div className="mile-hero-copy mile-hero-immersive-copy">
             <p className="mile-eyebrow mile-eyebrow-light">A network for independent work</p>
             <h1 id="mile-hero-title">
-              Good work moves<br />
-              <em>further together.</em>
+              Your next opportunity<br className="mile-hero-desktop-break" />
+              could be one <em>connection</em><br className="mile-hero-desktop-break" />
+              away.
             </h1>
             <p className="mile-hero-description">
-              MILE brings freelancers into one place to meet the right people, share opportunities and find the support to do their best work.
+              MILE brings freelancers together to meet the right people, share opportunities and find the support to build better work.
             </p>
             <div className="mile-hero-actions">
               <Link href="/signup" className="mile-button mile-button-green">
-                Become part of MILE <ArrowRight size={16} />
+                Join MILE <ArrowRight size={16} />
               </Link>
-              <a href="#how-it-works" className="mile-text-link-light">See how it works</a>
+              <a href="#discover-freelancers" className="mile-text-link-light">
+                Explore the network <ArrowRight size={15} />
+              </a>
             </div>
+            <p className="mile-hero-philosophy">EVERY STEP HAS A PURPOSE.</p>
           </div>
-
-          <div className="mile-hero-note">
-            <span className="mile-hero-note-number">01 / THE BELIEF</span>
-            <p>Independent in your work.<br /><strong>Connected in your journey.</strong></p>
-            <span className="mile-hero-note-rule" />
-          </div>
-        </div>
-        <div className="mile-hero-footer">
-          <span>PEOPLE · OPPORTUNITY · PROGRESS</span>
-          <span>BUILT FOR THE WAY FREELANCERS WORK</span>
         </div>
       </section>
 
