@@ -2899,3 +2899,20 @@ body{background:var(--page);color:var(--ink)}
  .mile-guide-card>a{width:100%;justify-content:space-between}
 }
 @media(prefers-reduced-motion:reduce){.mile-guide-card,.mile-guide-card>a,.mile-guide-card>a svg,.mile-guide-header-cta{transition:none}}
+
+
+/* Restore the public homepage navigation to its original deep-blue treatment */
+.mile-home .mile-header{
+  background:rgba(15,31,91,.96)!important;
+  border-bottom:1px solid rgba(255,255,255,.12)!important;
+  box-shadow:0 5px 20px rgba(5,13,48,.12)!important;
+  backdrop-filter:blur(16px);
+}
+.mile-home .mile-desktop-nav a,
+.mile-home .mile-header-actions .mile-login{color:rgba(255,255,255,.9)!important}
+.mile-home .mile-desktop-nav a:hover,
+.mile-home .mile-header-actions .mile-login:hover{color:#c8ef69!important}
+.mile-home .mile-desktop-nav a:after{background:#b4e64a!important}
+.mile-home .mile-menu-toggle{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.22)!important;color:#fff!important}
+.mile-home .mile-mobile-menu{background:#10245f!important;border-top-color:rgba(255,255,255,.12)!important}
+.mile-home .mile-mobile-menu a{color:#fff!important;border-bottom-color:rgba(255,255,255,.12)!important}
