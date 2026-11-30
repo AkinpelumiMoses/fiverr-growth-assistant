@@ -2190,3 +2190,7 @@ body{background:var(--page);color:var(--ink)}
 .mile-guide-footer>span{color:#8b9585;font-size:8px;font-weight:850;letter-spacing:.15em}
 @media(max-width:760px){.mile-discovery-heading{align-items:flex-start;flex-direction:column}.mile-discovery-label{display:none}.mile-discovery-grid{grid-template-columns:1fr}.mile-discovery-card{padding:20px}.mile-discovery-tags{margin-bottom:28px}.mile-discovery-results-head{align-items:flex-start;flex-direction:column}.mile-guide-principle{grid-template-columns:1fr;gap:15px;padding:45px 24px}.mile-guide-content{padding:65px 22px}.mile-guide-grid{grid-template-columns:1fr}.mile-guide-card>p{min-height:0}.mile-guide-bottom{margin:0 22px 55px;padding:20px}.mile-guide-footer{flex-wrap:wrap}.mile-guide-footer>span{order:3;width:100%}.mile-guide-hero{padding:76px 25px}.mile-guide-hero h1{font-size:clamp(48px,13vw,72px)}}
 @media(prefers-reduced-motion:reduce){.mile-discovery-skeleton{animation:none}.mile-discovery-card{transition:none}}
+
+.mile-tour-progress{height:4px;background:#e6ebdf}
+.mile-tour-progress span{display:block;height:100%;background:#9bc44a;transition:width .25s ease}
+@media(prefers-reduced-motion:reduce){.mile-tour-progress span{transition:none}}
