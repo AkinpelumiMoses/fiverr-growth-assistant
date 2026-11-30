@@ -2385,3 +2385,6 @@ body{background:var(--page);color:var(--ink)}
 @media(max-width:850px){.mile-guide-hero{grid-template-columns:1fr;gap:40px}.mile-guide-visual{max-width:540px;width:100%}.mile-guide-principle{grid-template-columns:1fr;gap:15px}}
 @media(max-width:640px){.mile-guide-header{grid-template-columns:1fr auto}.mile-guide-header nav{display:none}.mile-guide-hero{padding:66px 22px 30px}.mile-guide-hero h1{font-size:clamp(48px,13vw,70px)}.mile-guide-visual{min-height:315px;padding:19px}.mile-guide-hero-meta{flex-wrap:wrap;line-height:1.7}.mile-guide-principle{padding:40px 22px}.mile-guide-content{padding:62px 18px}.mile-guide-section-title{align-items:flex-start}.mile-guide-total{display:none}.mile-guide-grid{grid-template-columns:1fr}.mile-guide-card{min-height:220px;padding:20px}.mile-guide-bottom{margin:0 18px 45px;padding:18px}.mile-guide-footer{flex-wrap:wrap}.mile-guide-footer>span{order:3;width:100%;text-align:center}.mile-guide-end{padding:54px 20px}}
 @media(prefers-reduced-motion:reduce){.mile-guide-card{transition:none}}
+
+.mile-discovery-section{scroll-margin-top:88px}
+@media(prefers-reduced-motion:reduce){.mile-discovery-section{scroll-behavior:auto}}
