@@ -21,7 +21,7 @@ type Member = {
 
 const nicheGroups = [
   { label: "Design & Creative", items: ["Branding & Graphic Design", "UI/UX Design", "Product Design", "Illustration & Digital Art", "Motion Graphics", "3D Design & Animation", "Video Editing", "Photography"] },
-  { label: "Development & Engineering", items: ["Web Development", "Software Development", "Mobile App Development", "Frontend Development", "Backend Development", "Game Development", "Blockchain Development", "WordPress Development", "No-Code Development"] },
+  { label: "Development & Engineering", items: ["Web Development", "Software Development", "Mobile App Development", "Frontend Development", "Backend Development", "Product Management", "Architecture & Engineering", "Game Development", "Blockchain Development", "WordPress Development", "No-Code Development"] },
   { label: "Data, AI & Technology", items: ["AI & Machine Learning", "Data Science & Analytics", "Cybersecurity", "Cloud Computing & DevOps", "IT Support & Networking", "Database Administration", "Embedded Systems & IoT", "Robotics & Hardware", "QA & Software Testing", "Automation & Integrations"] },
   { label: "Marketing & Business", items: ["Digital Marketing", "SEO & SEM", "Social Media Management", "Content Marketing", "Writing & Copywriting", "Technical Writing", "Translation & Localization", "Sales & Lead Generation", "E-commerce Management", "Business Consulting"] },
   { label: "Professional Support", items: ["Virtual Assistance", "Administrative Support", "Project Management", "Finance & Accounting", "Human Resources", "Customer Support", "Legal & Compliance", "Voiceover & Audio", "Music & Sound Design", "Research & Education"] },
