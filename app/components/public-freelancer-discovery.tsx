@@ -9,7 +9,7 @@ type Member = {
   id: string; display_name: string | null; primary_niche: string | null;
   avatar_url: string | null; bio: string | null; skills: string | null;
   services_offered: string | null; experience_years: number | null;
-  availability_status: string | null;
+  availability_status: string | null; total_count: number;
 };
 
 const popularNiches = ["Branding & Graphic Design", "Web Development", "UI/UX Design", "Video Editing", "Writing & Copywriting", "Digital Marketing"];
@@ -51,7 +51,7 @@ export default function PublicFreelancerDiscovery() {
           <h2>{heading}</h2>
           <p>Explore freelancers by skill, specialty or service. Find people whose work could complement your next move.</p>
         </div>
-        <span className="mile-discovery-label"><Users size={15}/> Public member discovery</span>
+        <span className="mile-discovery-label"><Users size={15}/> {loading ? "Finding members…" : `${Number(members[0]?.total_count ?? 0)} ${hasFilter ? "matching" : "discoverable"} members`}</span>
       </div>
       <div className="mile-discovery-search">
         <Search size={19}/>
