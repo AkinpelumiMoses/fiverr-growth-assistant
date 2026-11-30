@@ -3109,119 +3109,118 @@ body{background:var(--page);color:var(--ink)}
 }
 
 
-/* Final mobile card-height correction: keep the two-up layout compact and content-led. */
+
+/* Canonical mobile freelancer-card layout.
+   Explicitly reset desktop card padding and all previous mobile layout constraints. */
 @media (max-width: 700px) {
+  .mile-discovery-section { padding: 34px 14px !important; }
   .mile-discovery-grid {
+    display: grid !important;
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     align-items: start !important;
-    gap: 10px !important;
+    gap: 12px !important;
   }
   .mile-discovery-card {
     display: flex !important;
     flex-direction: column !important;
+    align-self: start !important;
+    width: 100% !important;
     height: auto !important;
     min-height: 0 !important;
-    align-self: start !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    border-radius: 12px !important;
   }
   .mile-discovery-card-cover {
     display: flex !important;
-    flex: 0 0 auto !important;
-    height: 88px !important;
-    min-height: 0 !important;
+    flex: 0 0 82px !important;
+    height: 82px !important;
+    min-height: 82px !important;
   }
+  .mile-discovery-cover-label { left: 8px !important; top: 8px !important; font-size: 6px !important; }
+  .mile-discovery-cover-arrow { right: 7px !important; top: 7px !important; width: 23px !important; height: 23px !important; }
   .mile-discovery-card-body {
-    display: flex !important;
-    flex-direction: column !important;
-    flex: 1 1 auto !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
     min-height: 0 !important;
     padding: 0 9px 9px !important;
   }
   .mile-discovery-card-identity {
-    margin-top: -18px !important;
+    display: flex !important;
     align-items: center !important;
+    justify-content: space-between !important;
     flex-wrap: nowrap !important;
     gap: 4px !important;
+    margin: -17px 0 0 !important;
   }
   .mile-discovery-avatar {
-    flex: 0 0 38px !important;
-    width: 38px !important;
-    height: 38px !important;
+    flex: 0 0 34px !important;
+    width: 34px !important;
+    height: 34px !important;
+    border-width: 2px !important;
+    font-size: 10px !important;
   }
   .mile-member-status {
-    margin: 0 0 0 auto !important;
+    max-width: calc(100% - 39px) !important;
+    margin: 0 !important;
     padding: 4px 5px !important;
-    font-size: 6px !important;
-    line-height: 1.2 !important;
+    font-size: 5.5px !important;
+    line-height: 1.15 !important;
     white-space: nowrap !important;
   }
-  .mile-discovery-card-intro {
-    margin-top: 6px !important;
-  }
+  .mile-member-status i { width: 5px !important; height: 5px !important; }
+  .mile-discovery-card-intro { min-width: 0 !important; margin-top: 6px !important; }
   .mile-discovery-card h3 {
-    margin-top: 0 !important;
-    font-size: 12px !important;
+    margin: 0 !important;
+    font-size: 11px !important;
     line-height: 1.2 !important;
+    overflow-wrap: anywhere !important;
   }
   .mile-discovery-niche {
     margin-top: 3px !important;
-    font-size: 8px !important;
-    line-height: 1.3 !important;
+    font-size: 7.5px !important;
+    line-height: 1.25 !important;
+    overflow-wrap: anywhere !important;
   }
-  .mile-discovery-bio {
-    display: none !important;
-    min-height: 0 !important;
-    margin: 0 !important;
-  }
+  .mile-discovery-bio { display: none !important; min-height: 0 !important; margin: 0 !important; }
   .mile-discovery-skill-tags {
+    display: flex !important;
     min-height: 0 !important;
     margin-top: 6px !important;
     gap: 4px !important;
   }
   .mile-discovery-skill-tags span {
+    max-width: 100% !important;
     padding: 3px 5px !important;
     font-size: 6px !important;
+    line-height: 1.2 !important;
   }
   .mile-discovery-card-footer {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    gap: 5px !important;
-    margin-top: 8px !important;
-    padding-top: 7px !important;
+    display: block !important;
+    margin: 7px 0 0 !important;
+    padding: 6px 0 0 !important;
+    border-top: 1px solid #edf0e9 !important;
   }
-  .mile-discovery-card-footer > span {
-    display: none !important;
-  }
+  .mile-discovery-card-footer > span { display: none !important; }
   .mile-discovery-card-footer a {
+    display: flex !important;
+    justify-content: center !important;
     width: 100% !important;
-    min-height: 29px !important;
-    padding: 5px !important;
-    font-size: 8px !important;
+    min-height: 27px !important;
+    padding: 4px !important;
+    font-size: 7.5px !important;
+    line-height: 1 !important;
   }
-  .mile-discovery-skeleton {
-    height: 190px !important;
-  }
+  .mile-discovery-skeleton { height: 190px !important; }
 }
 @media (max-width: 380px) {
-  .mile-discovery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  }
-  .mile-discovery-card-cover {
-    height: 76px !important;
-  }
-  .mile-discovery-card-body {
-    padding: 0 7px 8px !important;
-  }
-  .mile-discovery-avatar {
-    flex-basis: 32px !important;
-    width: 32px !important;
-    height: 32px !important;
-  }
-  .mile-member-status {
-    font-size: 5.5px !important;
-  }
-  .mile-discovery-card h3 {
-    font-size: 11px !important;
-  }
+  .mile-discovery-grid { gap: 8px !important; }
+  .mile-discovery-card-cover { flex-basis: 70px !important; height: 70px !important; min-height: 70px !important; }
+  .mile-discovery-card-body { padding: 0 7px 7px !important; }
+  .mile-discovery-avatar { flex-basis: 30px !important; width: 30px !important; height: 30px !important; }
+  .mile-member-status { font-size: 5px !important; }
+  .mile-discovery-card h3 { font-size: 10px !important; }
+  .mile-discovery-niche { font-size: 7px !important; }
 }
