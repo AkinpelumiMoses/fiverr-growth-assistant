@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Compass, Users, Handshake, MessageCircle, BriefcaseBusiness, TrendingUp, Bot, UserRound, ShieldCheck } from "lucide-react";
+import { ArrowRight, Compass, Users, Handshake, MessageCircle, BriefcaseBusiness, TrendingUp, Bot, UserRound, ShieldCheck } from "lucide-react";
 
 const areas = [
   { icon: UserRound, number: "01", title: "Your profile", status: "Available", text: "Create a clear professional introduction. Add your niche, skills, services, experience, portfolio links and what kind of work or collaboration you are open to. You decide whether your profile is discoverable.", action: "Set up your profile", href: "/dashboard" },
