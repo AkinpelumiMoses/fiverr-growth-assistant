@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { ArrowLeft, ArrowRight, Compass, Handshake, MessageCircle, Sparkles, Users, X } from "lucide-react";
@@ -18,7 +18,7 @@ export default function MileFirstVisitTour({ userId, onComplete }: { userId: str
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
   const router = useRouter();
-  const supabase = createClient();
+  const supabase = useMemo(() => createClient(), []);
   const current = tourSteps[step];
   const Icon = current.icon;
 
