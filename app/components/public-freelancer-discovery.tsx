@@ -2,7 +2,6 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
 import { ArrowRight, Search, Users, X } from "lucide-react";
 
@@ -17,10 +16,8 @@ const popularNiches = ["Branding & Graphic Design", "Web Development", "UI/UX De
 
 export default function PublicFreelancerDiscovery() {
   const supabase = useMemo(() => createClient(), []);
-  const router = useRouter();
-  const params = useSearchParams();
-  const [search, setSearch] = useState(params.get("q") ?? "");
-  const [niche, setNiche] = useState(params.get("niche") ?? "");
+  const [search, setSearch] = useState("");
+  const [niche, setNiche] = useState("");
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -39,14 +36,9 @@ export default function PublicFreelancerDiscovery() {
       if (queryError) { setError("Freelancer discovery is temporarily unavailable."); setMembers([]); }
       else setMembers((data ?? []) as Member[]);
       setLoading(false);
-      const next = new URLSearchParams();
-      if (search.trim()) next.set("q", search.trim());
-      if (niche.trim()) next.set("niche", niche.trim());
-      const query = next.toString();
-      router.replace(query ? `/?${query}#discover-freelancers` : "/#discover-freelancers", { scroll: false });
     }, 220);
     return () => { active = false; window.clearTimeout(timer); };
-  }, [search, niche, router, supabase]);
+  }, [search, niche, supabase]);
 
   const heading = search.trim() || niche.trim() ? "People worth meeting." : "Meet the people behind the work.";
   const hasFilter = Boolean(search.trim() || niche.trim());
