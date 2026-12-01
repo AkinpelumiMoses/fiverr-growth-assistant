@@ -169,7 +169,7 @@ export default function PublicFreelancerDiscovery() {
               </div>
             </article>;
           })}</div>
-          : <div className="mile-discovery-empty"><BriefcaseBusiness size={27} /><strong>{hasFilter ? "No matching freelancers just yet." : "The network is taking shape."}</strong><p>{hasFilter ? "Try a broader term or choose another field. New freelancers appear as their MILE profiles take shape." : "Freelancers with a public MILE profile appear here, with verified members and established ranks surfaced first."}</p>{hasFilter && <button type="button" onClick={() => { setSearch(""); setNiche(""); }}>Clear search and filters</button>}</div>
+          : <div className="mile-discovery-empty"><BriefcaseBusiness size={27} /><strong>{hasFilter ? "No matching freelancers just yet." : "The network is taking shape."}</strong><p>{hasFilter ? "Try a broader term or choose another field. New freelancers appear as their MILE profiles take shape." : "Freelancers with a public MILE profile appear here, with verified members and established ranks surfaced first."}</p>{hasFilter && <button type="button" onClick={() => { setSearch(""); setNiche(""); }}>Clear search and filters</button>}</div>}
 
         <div className="mile-discovery-bottom"><span>DISCOVER / CONNECT / COLLABORATE</span><p>Everyone can be discovered. Verification and reputation help the right people stand out.</p><Link href="/signup">Become part of MILE <ArrowRight size={15} /></Link></div>
       </div>
