@@ -3,13 +3,13 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, BriefcaseBusiness, ExternalLink, Globe2, MessageCircle, UserRound } from "lucide-react";
+import { ArrowLeft, BriefcaseBusiness, ExternalLink, Globe2, MessageCircle, ShieldCheck, Clock3, Sprout, TrendingUp, BadgeCheck, Shield, Crown } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Profile = {
   id:string; display_name:string|null; fiverr_username:string|null; seller_level:string|null; primary_niche:string|null;
   avatar_url:string|null; cover_image_url:string|null; bio:string|null; fiverr_profile_url:string|null; skills:string|null; experience_years:number|null;
-  website_url:string|null; work_platforms:string[]|null; upwork_profile_url:string|null; linkedin_url:string|null; other_work_url:string|null; community_discoverable?:boolean|null; availability_status?:"open"|"limited"|"unavailable"|null; services_offered?:string|null; looking_for?:string|null; collaboration_interests?:string[]|null; preferred_project_types?:string[]|null;
+  website_url:string|null; work_platforms:string[]|null; upwork_profile_url:string|null; linkedin_url:string|null; other_work_url:string|null; availability_status?:"open"|"limited"|"unavailable"|null; services_offered?:string|null; looking_for?:string|null; collaboration_interests?:string[]|null; preferred_project_types?:string[]|null; verification_status?: "verified"|"pending"|"unverified"; freelancer_rank?: "New Freelancer"|"Rising Freelancer"|"Established Freelancer"|"Trusted Freelancer"|"Elite Freelancer"; credibility_badges?:string[];
 };
 
 export default function FreelancerProfilePage() {
@@ -25,20 +25,11 @@ export default function FreelancerProfilePage() {
       const {data:{user}}=await supabase.auth.getUser();
       let data: Profile | null = null;
       let queryError: { message: string } | null = null;
-      if (user) {
-        const result = await supabase.from("profiles")
-          .select("id,display_name,fiverr_username,seller_level,primary_niche,avatar_url,cover_image_url,bio,fiverr_profile_url,skills,experience_years,website_url,work_platforms,upwork_profile_url,linkedin_url,other_work_url,community_discoverable,availability_status,services_offered,looking_for,collaboration_interests,preferred_project_types")
-          .eq("id",params.id).maybeSingle();
-        queryError = result.error;
-        data = result.data as Profile | null;
-        if (data && data.id !== user.id && data.community_discoverable !== true) data = null;
-      } else {
-        const result = await supabase.rpc("search_public_freelancers", {
-          p_search: null, p_niche: null, p_profile_id: params.id, p_limit: 1
-        }).maybeSingle();
-        queryError = result.error;
-        data = result.data as Profile | null;
-      }
+      const result = await supabase.rpc("search_public_freelancers", {
+        p_search: null, p_niche: null, p_profile_id: params.id, p_limit: 1
+      }).maybeSingle();
+      queryError = result.error;
+      data = result.data as Profile | null;
       if(!active)return;
       if(queryError)setError(queryError.message);else if(!data)setError("This profile is unavailable or is not publicly discoverable.");else setProfile(data);
       setLoading(false);
@@ -66,6 +57,20 @@ export default function FreelancerProfilePage() {
     {label:"Other work",url:profile.other_work_url,icon:ExternalLink}
   ].filter(item=>item.url?.startsWith("https://")): [];
   const initials=(profile?.display_name||profile?.fiverr_username||"M").split(/[\s._-]+/).filter(Boolean).slice(0,2).map(part=>part[0]?.toUpperCase()).join("");
+  const verification = profile?.verification_status === "verified"
+    ? { label: "Verified", Icon: ShieldCheck, className: "border-[#bfe7c9] bg-[#effaf2] text-[#167542]" }
+    : profile?.verification_status === "pending"
+      ? { label: "Pending", Icon: Clock3, className: "border-[#ead9a8] bg-[#fff9e8] text-[#866b1e]" }
+      : { label: "Unverified", Icon: Shield, className: "border-[#dfe4e0] bg-[#f6f8f6] text-[#69736c]" };
+  const rankIcon = profile?.freelancer_rank === "Elite Freelancer"
+    ? Crown
+    : profile?.freelancer_rank === "Trusted Freelancer"
+      ? ShieldCheck
+      : profile?.freelancer_rank === "Established Freelancer"
+        ? BadgeCheck
+        : profile?.freelancer_rank === "Rising Freelancer"
+          ? TrendingUp
+          : Sprout;
   return <main className="freelancer-profile-page min-h-screen bg-[#f3f5f1] px-4 py-7 text-[#17231b] md:px-8 md:py-10"><div className="mx-auto max-w-5xl">
     <Link href="/community" className="mb-6 inline-flex items-center gap-2 text-xs font-semibold text-[#69736c] hover:text-[#168B56]"><ArrowLeft size={15}/> Back to community</Link>
     {loading?<div className="h-96 animate-pulse rounded-3xl border border-[#e5eae6] bg-white"/>:error?<div role="alert" className="rounded-2xl border border-[#e5eae6] bg-white p-8 text-sm text-[#69736c]">{error}</div>:profile&&<div className="profile-surface overflow-hidden rounded-3xl border border-[#e1e7e0] bg-white shadow-[0_12px_40px_rgba(27,42,32,.04)]">
@@ -76,7 +81,7 @@ export default function FreelancerProfilePage() {
             <div className="h-full w-full overflow-hidden rounded-full border-4 border-white bg-[#eaf8ef] text-3xl font-extrabold text-[#168B56] shadow-lg">{profile.avatar_url?<img src={profile.avatar_url} alt="" className="h-full w-full object-cover"/>:<div className="flex h-full w-full items-center justify-center">{initials}</div>}</div>
             <span className={`absolute bottom-1 right-1 h-4 w-4 rounded-full border-[3px] border-white ${online?"bg-[#18a957]":"bg-[#b9c0bb]"}`}/>
           </div>
-          <div className="min-w-0 flex-1 pb-1"><p className="text-[11px] font-bold tracking-[.16em] text-[#168B56]">MILE FREELANCER PROFILE</p><h1 className="mt-2 break-words text-xl font-extrabold tracking-tight sm:text-2xl md:text-3xl">{profile.display_name||profile.fiverr_username||"Freelancer"}</h1><p className="mt-2 text-sm text-[#68736b]">{profile.primary_niche||"Independent freelancer"}{profile.experience_years!=null? ` · ${profile.experience_years} years experience`:""}</p><p className={`mt-3 inline-flex items-center gap-2 text-xs font-semibold ${online?"text-[#168B56]":"text-[#929992]"}`}><span className={`h-2 w-2 rounded-full ${online?"bg-[#18a957]":"bg-[#b9c0bb]"}`}/>{online?"Online now":"Currently offline"}</p></div>
+          <div className="min-w-0 flex-1 pb-1"><p className="text-[11px] font-bold tracking-[.16em] text-[#168B56]">MILE FREELANCER PROFILE</p><h1 className="mt-2 break-words text-xl font-extrabold tracking-tight sm:text-2xl md:text-3xl">{profile.display_name||profile.fiverr_username||"Freelancer"}</h1><p className="mt-2 text-sm text-[#68736b]">{profile.primary_niche||"Independent freelancer"}{profile.experience_years!=null? ` · ${profile.experience_years} years experience`:""}</p><div className="mt-3 flex flex-wrap gap-1.5"><span className={"inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[9px] font-bold " + verification.className}><verification.Icon size={11} strokeWidth={2.2}/>{verification.label}</span><span className="inline-flex items-center gap-1.5 rounded-full border border-[#dfe7d8] bg-[#f7faef] px-2.5 py-1 text-[9px] font-bold text-[#405d25]"><rankIcon size={11} strokeWidth={2.1}/>{profile.freelancer_rank || "New Freelancer"}</span>{(profile.credibility_badges??[]).slice(0,3).map((badge)=><span key={badge} className="inline-flex items-center rounded-full border border-[#e4e8e3] bg-white px-2.5 py-1 text-[9px] font-semibold text-[#68736b]">{badge}</span>)}</div><p className={`mt-3 inline-flex items-center gap-2 text-xs font-semibold ${online?"text-[#168B56]":"text-[#929992]"}`}><span className={`h-2 w-2 rounded-full ${online?"bg-[#18a957]":"bg-[#b9c0bb]"}`}/>{online?"Online now":"Currently offline"}</p></div>
           <Link href={`/messages?user=${profile.id}`} className="mb-1 inline-flex w-full items-center justify-center gap-2 self-start rounded-xl sm:w-auto bg-[#D7F36A] px-5 py-3 text-sm font-bold text-[#111512] hover:bg-[#c7e75d] sm:self-auto"><MessageCircle size={16}/> Message freelancer</Link>
         </div>
         <div className="mt-7 grid min-w-0 gap-8 md:mt-9 md:grid-cols-[minmax(0,1.4fr)_minmax(0,.8fr)]">
