@@ -30,6 +30,16 @@ export default function FreelancerProfilePage() {
       }).maybeSingle();
       queryError = result.error;
       data = result.data as Profile | null;
+      if (data && !queryError) {
+        const reputationResult = await supabase
+          .from("public_freelancer_directory")
+          .select("reputation_score")
+          .eq("id", params.id)
+          .maybeSingle();
+        if (reputationResult.data) {
+          data.reputation_score = reputationResult.data.reputation_score;
+        }
+      }
       if(!active)return;
       if(queryError)setError(queryError.message);else if(!data)setError("This profile is unavailable or is not publicly discoverable.");else setProfile(data);
       setLoading(false);
