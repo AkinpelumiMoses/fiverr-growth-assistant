@@ -160,7 +160,7 @@ export default function PublicFreelancerDiscovery() {
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dfe7d8] bg-[#f7faef] px-2.5 py-1 text-[9px] font-bold text-[#405d25]">
                       <rankIcon size={11} strokeWidth={2.1} /> {member.freelancer_rank}
-                    </span>
+                    </span>{(member.credibility_badges ?? []).slice(0,2).map((badge) => <span key={badge} className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e8e3] bg-white px-2.5 py-1 text-[9px] font-semibold text-[#68736c]"><BadgeCheck size={10} /> {badge}</span>)}
                   </div>
                 </div>
                 <p className="mile-discovery-bio">{member.bio || member.services_offered || member.skills || "Visit this profile to learn more about their work, skills and experience."}</p>
