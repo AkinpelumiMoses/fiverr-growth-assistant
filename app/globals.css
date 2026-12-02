@@ -3491,3 +3491,99 @@ body{background:var(--page);color:var(--ink)}
 
 .mile-mobile-nav-link{display:flex;align-items:center;gap:10px}
 .mile-mobile-nav-link svg{flex:none;color:#7a857d}
+
+
+/* MILE profile system refresh — quiet, consistent, purposeful. */
+.mile-discovery-card{
+  border:1px solid #e7ebe5!important;
+  border-radius:18px!important;
+  background:#fff!important;
+  box-shadow:0 8px 28px rgba(22,35,25,.055)!important;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease!important;
+}
+.mile-discovery-card:hover{
+  transform:translateY(-3px);
+  border-color:#cdd9c8!important;
+  box-shadow:0 15px 34px rgba(22,35,25,.09)!important;
+}
+.mile-discovery-card-body{padding:0 21px 19px!important}
+.mile-discovery-card-identity{margin-top:-27px!important;gap:10px!important}
+.mile-discovery-avatar{
+  width:62px!important;height:62px!important;
+  border:3px solid #fff!important;
+  box-shadow:0 3px 12px rgba(20,35,20,.13)!important;
+  font-size:17px!important;
+}
+.mile-member-status{
+  display:inline-flex!important;align-items:center;gap:7px!important;
+  padding:6px 9px!important;border:1px solid #e8eee7!important;
+  border-radius:999px!important;background:#fff!important;
+  color:#657168!important;font-size:9px!important;font-weight:650!important;
+}
+.mile-member-status i{width:6px!important;height:6px!important;border-radius:50%!important;background:#aab4ac!important}
+.mile-member-status.is-open i{background:#24a565!important}
+.mile-discovery-card-intro{margin-top:12px!important}
+.mile-discovery-card h3{font-size:17px!important;line-height:1.25!important;letter-spacing:-.035em!important;color:#17231b!important}
+.mile-discovery-niche{margin-top:5px!important;font-size:11px!important;line-height:1.5!important;color:#758078!important}
+.mile-card-credentials{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.mile-credential{
+  display:inline-flex;align-items:center;min-height:24px;
+  padding:5px 9px;border:1px solid #e8ece7;border-radius:6px;
+  background:#fafcf9;color:#647067;font-size:9px;font-weight:650;line-height:1.2;
+}
+.mile-credential-verification.is-verified{border-color:#d7eadb;background:#f3faf4;color:#287348}
+.mile-credential-verification.is-pending{border-color:#eee4c7;background:#fffaf0;color:#8a6d2b}
+.mile-credential-rank{border-color:#e0e8d1;background:#f7faef;color:#4c642c}
+.mile-credential-earned{background:#fff;color:#6b756d}
+.mile-discovery-bio{margin:14px 0 13px!important;color:#667168!important;font-size:11px!important;line-height:1.75!important}
+.mile-discovery-skill-tags span{padding:6px 9px!important;border:1px solid #edf0eb!important;border-radius:6px!important;background:#fafbf9!important;color:#536057!important;font-size:9px!important}
+.mile-discovery-card-footer{margin-top:16px!important;padding-top:13px!important;border-top:1px solid #edf0eb!important}
+.mile-discovery-card-footer>span{font-size:9px!important;color:#879188!important}
+.mile-discovery-card-footer a{display:inline-flex;align-items:center;gap:7px;color:#26352a!important;font-size:10px!important;font-weight:750!important}
+.mile-discovery-card-footer a svg{width:14px;height:14px;color:#6e8c3a}
+.mile-discovery-cover-label{font-size:8px!important;letter-spacing:.16em!important}
+.mile-discovery-cover-arrow{display:flex!important;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.35)!important;border-radius:50%!important;background:rgba(12,20,15,.38)!important;backdrop-filter:blur(8px)}
+.freelancer-profile-page{background:#f5f7f4!important}
+.freelancer-profile-page .profile-surface{
+  border:1px solid #e5eae4!important;border-radius:22px!important;
+  box-shadow:0 16px 48px rgba(24,39,28,.055)!important;
+}
+.freelancer-profile-page .profile-surface>div:first-child{background-color:#17231b!important}
+.freelancer-profile-page .profile-surface>div:nth-child(2){padding-bottom:34px!important}
+.freelancer-profile-page .profile-surface h1{letter-spacing:-.045em!important;color:#17231b!important}
+.freelancer-profile-page .profile-surface h2{letter-spacing:-.01em}
+.freelancer-profile-page .profile-surface section>h2,
+.freelancer-profile-page .profile-surface aside>h2{font-size:10px!important;letter-spacing:.15em!important;color:#89938b!important}
+.freelancer-profile-page .profile-surface section>p{color:#566259!important;line-height:1.9!important}
+.freelancer-profile-page .profile-surface aside{border:1px solid #edf0eb;background:#fafcf9!important}
+.freelancer-profile-page .profile-surface aside a{
+  min-height:45px;border-color:#e9eee8!important;border-radius:10px!important;
+  transition:border-color .18s ease,background .18s ease;
+}
+.freelancer-profile-page .profile-surface aside a:hover{background:#f7faef!important;border-color:#d8e5c8!important}
+.freelancer-profile-page .profile-surface .rounded-2xl.border{border-color:#e8eee7!important}
+.freelancer-profile-page .profile-surface .rounded-full.border{border-radius:7px!important}
+.freelancer-profile-page .profile-surface .mile-credential{font-size:9px!important}
+.freelancer-profile-page .profile-surface .rounded-xl.bg-\[\#D7F36A\]{
+  min-height:44px;border-radius:9px!important;background:#b8e94b!important;
+  box-shadow:0 5px 14px rgba(128,166,52,.14);
+}
+.freelancer-profile-page .profile-surface .rounded-xl.bg-\[\#D7F36A\]:hover{background:#c7f36a!important}
+@media(max-width:700px){
+  .mile-discovery-card{border-radius:13px!important}
+  .mile-discovery-card-body{padding:0 11px 12px!important}
+  .mile-discovery-card-identity{margin-top:0!important;margin-bottom:10px!important}
+  .mile-discovery-avatar{width:43px!important;height:43px!important;font-size:12px!important}
+  .mile-discovery-card-intro{margin-top:0!important}
+  .mile-discovery-card h3{font-size:12px!important}
+  .mile-discovery-niche{font-size:8px!important}
+  .mile-card-credentials{gap:4px;margin-top:8px}
+  .mile-credential{min-height:20px;padding:4px 6px;font-size:7px}
+  .mile-discovery-skill-tags span{font-size:7px!important}
+  .mile-discovery-card-footer{margin-top:9px!important;padding-top:8px!important}
+  .mile-discovery-card-footer a{font-size:8px!important}
+  .freelancer-profile-page{padding:20px 12px!important}
+  .freelancer-profile-page .profile-surface{border-radius:17px!important}
+  .freelancer-profile-page .profile-surface>div:first-child{min-height:105px!important}
+}
+@media(prefers-reduced-motion:reduce){.mile-discovery-card{transition:none!important}.mile-discovery-card:hover{transform:none}}
