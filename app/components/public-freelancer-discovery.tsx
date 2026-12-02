@@ -32,6 +32,8 @@ export default function PublicFreelancerDiscovery() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
+  const cardsTrackRef = useRef<HTMLDivElement>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
 
   useEffect(() => {
     const updateLayout = () => setIsCompactMobile(window.matchMedia("(max-width: 700px)").matches);
@@ -66,7 +68,30 @@ export default function PublicFreelancerDiscovery() {
 
   const hasFilter = Boolean(search.trim() || niche);
   const resultCount = Number(members[0]?.total_count ?? 0);
-  const chooseNiche = (value: string) => { setNiche(value); setMenuOpen(false); setExpandedGroup(null); };
+  const chooseNiche = (value: string) => { setNiche(value); setMenuOpen(false); setExpandedGroup(null); setActiveSlide(0); };
+
+  const updateActiveSlide = () => {
+    const track = cardsTrackRef.current;
+    if (!track) return;
+    const trackCenter = track.getBoundingClientRect().left + track.clientWidth / 2;
+    let closestIndex = 0;
+    let closestDistance = Number.POSITIVE_INFINITY;
+    Array.from(track.children).forEach((child, index) => {
+      const rect = child.getBoundingClientRect();
+      const distance = Math.abs(rect.left + rect.width / 2 - trackCenter);
+      if (distance < closestDistance) { closestDistance = distance; closestIndex = index; }
+    });
+    setActiveSlide(closestIndex);
+  };
+
+  const goToSlide = (index: number) => {
+    const track = cardsTrackRef.current;
+    const card = track?.children[index] as HTMLElement | undefined;
+    if (!track || !card) return;
+    const left = card.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft;
+    track.scrollTo({ left, behavior: "smooth" });
+    setActiveSlide(index);
+  };
 
   return (
     <section id="discover-freelancers" className="mile-discovery-section" aria-labelledby="mile-discovery-title">
@@ -126,7 +151,7 @@ export default function PublicFreelancerDiscovery() {
 
         {loading ? <div className="mile-discovery-grid" aria-label="Loading freelancers">{[1, 2, 3, 4].map(item => <div className="mile-discovery-skeleton" key={item} />)}</div>
           : error ? <p className="mile-discovery-empty" role="status">{error}</p>
-          : members.length ? <div className="mile-discovery-grid">{members.map(member => {
+          : members.length ? <div className="mile-discovery-grid" ref={cardsTrackRef} onScroll={updateActiveSlide} aria-label="Freelancers. Swipe horizontally to explore." tabIndex={0}>{members.map(member => {
             const initials = (member.display_name || "MILE").split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
             const verificationLabel = member.verification_status === "verified" ? "Verified" : member.verification_status === "pending" ? "Pending" : "Not verified";
             const skillTags = (member.skills || member.services_offered || "").split(/[,|•\n]/).map(value => value.trim()).filter(Boolean).slice(0, 2);
@@ -154,6 +179,12 @@ export default function PublicFreelancerDiscovery() {
             </article>;
           })}</div>
           : <div className="mile-discovery-empty"><BriefcaseBusiness size={27} /><strong>{hasFilter ? "No matching freelancers just yet." : "The network is taking shape."}</strong><p>{hasFilter ? "Try a broader term or choose another field. New freelancers appear as their MILE profiles take shape." : "Freelancers with a public MILE profile appear here, with verified members and established ranks surfaced first."}</p>{hasFilter && <button type="button" onClick={() => { setSearch(""); setNiche(""); }}>Clear search and filters</button>}</div>}
+
+        {!loading && !error && members.length > 1 && <div className="mile-discovery-carousel-controls" aria-label="Freelancer carousel navigation">
+          <span>{String(activeSlide + 1).padStart(2, "0")} <i>/</i> {String(members.length).padStart(2, "0")}</span>
+          <div>{members.map((member, index) => <button key={member.id} type="button" aria-label={`Show freelancer ${index + 1}`} aria-current={activeSlide === index ? "true" : undefined} className={activeSlide === index ? "is-active" : ""} onClick={() => goToSlide(index)} />)}</div>
+          <small>Swipe to explore</small>
+        </div>}
 
         <div className="mile-discovery-bottom"><span>DISCOVER / CONNECT / COLLABORATE</span><p>Everyone can be discovered. Verification and reputation help the right people stand out.</p><Link href="/signup">Become part of MILE <ArrowRight size={15} /></Link></div>
       </div>
