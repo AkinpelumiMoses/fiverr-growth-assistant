@@ -27,20 +27,12 @@ export default function PublicFreelancerDiscovery() {
   const [niche, setNiche] = useState("");
   const [members, setMembers] = useState<Member[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isCompactMobile, setIsCompactMobile] = useState(false);
   const [error, setError] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState<string | null>(null);
   const menuRef = useRef<HTMLDivElement>(null);
   const cardsTrackRef = useRef<HTMLDivElement>(null);
   const [activeSlide, setActiveSlide] = useState(0);
-
-  useEffect(() => {
-    const updateLayout = () => setIsCompactMobile(window.matchMedia("(max-width: 700px)").matches);
-    updateLayout();
-    window.addEventListener("resize", updateLayout);
-    return () => window.removeEventListener("resize", updateLayout);
-  }, []);
 
   useEffect(() => {
     let active = true;
@@ -159,10 +151,10 @@ export default function PublicFreelancerDiscovery() {
             const skillTags = (member.skills || member.services_offered || "").split(/[,|•\n]/).map(value => value.trim()).filter(Boolean).slice(0, 2);
             const availability = member.availability_status === "open" ? "Open to work" : member.availability_status === "limited" ? "Limited availability" : "MILE member";
             return <article className="mile-discovery-card" key={member.id}>
-              {!isCompactMobile && <Link href={"/community/" + member.id} className={"mile-discovery-card-cover " + (member.cover_image_url ? "has-cover" : "no-cover")} aria-label={"View profile"}>
+              <Link href={"/community/" + member.id} className={"mile-discovery-card-cover " + (member.cover_image_url ? "has-cover" : "no-cover")} aria-label={`View ${member.display_name || "freelancer"}'s profile`}>
                 {member.cover_image_url ? <img src={member.cover_image_url} alt="" loading="lazy" /> : <span className="mile-discovery-cover-art" aria-hidden="true"><i className="cover-art-orbit" /><i className="cover-art-path" /><span className="cover-art-word">MILE<span>EVERY STEP HAS A PURPOSE</span></span><b>{initials}</b></span>}
                 <span className="mile-discovery-cover-label">MILE / NETWORK</span><span className="mile-discovery-cover-arrow"><ArrowUpRight size={17} /></span>
-              </Link>}
+              </Link>
               <div className="mile-discovery-card-body">
                 <div className="mile-discovery-card-identity"><div className="mile-discovery-avatar">{member.avatar_url ? <img src={member.avatar_url} alt={`${member.display_name || "Freelancer"} profile`} loading="lazy" /> : initials}</div><span className={member.availability_status === "open" ? "mile-member-status is-open" : "mile-member-status"}><i />{availability}</span></div>
                 <div className="mile-discovery-card-intro">
