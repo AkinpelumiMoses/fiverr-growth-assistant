@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, BriefcaseBusiness, ExternalLink, Globe2, MessageCircle, ShieldCheck, Clock3, Sprout, TrendingUp, BadgeCheck, Shield, Crown } from "lucide-react";
+import { ArrowLeft, BriefcaseBusiness, ExternalLink, Globe2, MessageCircle, ShieldCheck, Shield, Clock3, Sprout, TrendingUp, BadgeCheck, Crown, Award } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Profile = {
