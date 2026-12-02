@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { ArrowRight, ArrowUpRight, Search, Users, X, ChevronDown, Check, BriefcaseBusiness } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, Users, X, ChevronDown, Check, BriefcaseBusiness, ShieldCheck, Shield, Clock3, Sprout, TrendingUp, BadgeCheck, Crown, Award } from "lucide-react";
 
 type Member = {
   id: string; display_name: string | null; primary_niche: string | null;
@@ -154,6 +154,8 @@ export default function PublicFreelancerDiscovery() {
           : members.length ? <div className="mile-discovery-grid" ref={cardsTrackRef} onScroll={updateActiveSlide} aria-label="Freelancers. Swipe horizontally to explore." tabIndex={0}>{members.map(member => {
             const initials = (member.display_name || "MILE").split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
             const verificationLabel = member.verification_status === "verified" ? "Verified" : member.verification_status === "pending" ? "Pending" : "Not verified";
+            const VerificationIcon = member.verification_status === "verified" ? ShieldCheck : member.verification_status === "pending" ? Clock3 : Shield;
+            const RankIcon = member.freelancer_rank === "Elite Freelancer" ? Crown : member.freelancer_rank === "Trusted Freelancer" ? ShieldCheck : member.freelancer_rank === "Established Freelancer" ? BadgeCheck : member.freelancer_rank === "Rising Freelancer" ? TrendingUp : Sprout;
             const skillTags = (member.skills || member.services_offered || "").split(/[,|•\n]/).map(value => value.trim()).filter(Boolean).slice(0, 2);
             const availability = member.availability_status === "open" ? "Open to work" : member.availability_status === "limited" ? "Limited availability" : "MILE member";
             return <article className="mile-discovery-card" key={member.id}>
@@ -167,9 +169,9 @@ export default function PublicFreelancerDiscovery() {
                   <h3>{member.display_name || "MILE freelancer"}</h3>
                   <p className="mile-discovery-niche">{member.primary_niche || "Independent professional"}</p>
                   <div className="mile-card-credentials">
-                    <span className={`mile-credential mile-credential-verification is-${member.verification_status || "unverified"}`}>{verificationLabel}</span>
-                    <span className="mile-credential mile-credential-rank">{member.freelancer_rank || "New Freelancer"}</span>
-                    {(member.credibility_badges ?? []).slice(0,1).map((badge) => <span key={badge} className="mile-credential mile-credential-earned">{badge}</span>)}
+                    <span className={`mile-credential mile-credential-verification is-${member.verification_status || "unverified"}`}><VerificationIcon size={13} strokeWidth={2.2} />{verificationLabel}</span>
+                    <span className="mile-credential mile-credential-rank"><RankIcon size={13} strokeWidth={2.2} />{member.freelancer_rank || "New Freelancer"}</span>
+                    {(member.credibility_badges ?? []).slice(0,1).map((badge) => <span key={badge} className="mile-credential mile-credential-earned"><Award size={13} strokeWidth={2.2} />{badge}</span>)}
                   </div>
                 </div>
                 <p className="mile-discovery-bio">{member.bio || member.services_offered || member.skills || "Visit this profile to learn more about their work, skills and experience."}</p>
