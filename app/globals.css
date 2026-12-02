@@ -4040,3 +4040,53 @@ body{background:var(--page);color:var(--ink)}
 @media (prefers-reduced-motion: reduce) {
   .mile-discovery-card, .mile-discovery-card::before, .mile-discovery-cover-art .cover-art-orbit, .mile-discovery-card-cover img, .mile-discovery-avatar { animation:none !important; transition:none !important; }
 }
+
+/* Structural reset: older compact-card rules left a 100% min-height on the cover.
+   Explicitly constrain the cover so the profile body has its own visible space. */
+.mile-discovery-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  height: auto !important;
+  min-height: 0 !important;
+}
+.mile-discovery-card > .mile-discovery-card-cover {
+  position: relative !important;
+  display: block !important;
+  flex: 0 0 176px !important;
+  width: 100% !important;
+  height: 176px !important;
+  min-height: 0 !important;
+  max-height: 176px !important;
+  grid-row: auto !important;
+  grid-column: auto !important;
+  align-self: stretch !important;
+  overflow: hidden !important;
+}
+.mile-discovery-card > .mile-discovery-card-body {
+  position: relative !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  grid-row: auto !important;
+  grid-column: auto !important;
+  overflow: visible !important;
+}
+.mile-discovery-card-identity {
+  position: relative !important;
+  z-index: 4 !important;
+}
+@media (max-width: 700px) {
+  .mile-discovery-card > .mile-discovery-card-cover {
+    flex-basis: 150px !important;
+    height: 150px !important;
+    min-height: 0 !important;
+    max-height: 150px !important;
+  }
+  .mile-discovery-card > .mile-discovery-card-body {
+    padding: 0 18px 18px !important;
+  }
+}
