@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { ArrowRight, ArrowUpRight, Search, Users, X, ChevronDown, Check, BriefcaseBusiness, ShieldCheck, Clock3, Sprout, TrendingUp, BadgeCheck, Shield, Crown } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, Users, X, ChevronDown, Check, BriefcaseBusiness } from "lucide-react";
 
 type Member = {
   id: string; display_name: string | null; primary_niche: string | null;
@@ -128,20 +128,7 @@ export default function PublicFreelancerDiscovery() {
           : error ? <p className="mile-discovery-empty" role="status">{error}</p>
           : members.length ? <div className="mile-discovery-grid">{members.map(member => {
             const initials = (member.display_name || "MILE").split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
-            const verification = member.verification_status === "verified"
-              ? { label: "Verified", Icon: ShieldCheck, className: "border-[#bfe7c9] bg-[#effaf2] text-[#167542]" }
-              : member.verification_status === "pending"
-                ? { label: "Pending", Icon: Clock3, className: "border-[#ead9a8] bg-[#fff9e8] text-[#866b1e]" }
-                : { label: "Unverified", Icon: Shield, className: "border-[#dfe4e0] bg-[#f6f8f6] text-[#69736c]" };
-            const RankIcon = member.freelancer_rank === "Elite Freelancer"
-              ? Crown
-              : member.freelancer_rank === "Trusted Freelancer"
-                ? ShieldCheck
-                : member.freelancer_rank === "Established Freelancer"
-                  ? BadgeCheck
-                  : member.freelancer_rank === "Rising Freelancer"
-                    ? TrendingUp
-                    : Sprout;
+            const verificationLabel = member.verification_status === "verified" ? "Verified" : member.verification_status === "pending" ? "Pending" : "Not verified";
             const skillTags = (member.skills || member.services_offered || "").split(/[,|•\n]/).map(value => value.trim()).filter(Boolean).slice(0, 2);
             const availability = member.availability_status === "open" ? "Open to work" : member.availability_status === "limited" ? "Limited availability" : "MILE member";
             return <article className="mile-discovery-card" key={member.id}>
@@ -154,13 +141,10 @@ export default function PublicFreelancerDiscovery() {
                 <div className="mile-discovery-card-intro">
                   <h3>{member.display_name || "MILE freelancer"}</h3>
                   <p className="mile-discovery-niche">{member.primary_niche || "Independent professional"}</p>
-                  <div className="mt-3 flex flex-wrap gap-1.5">
-                    <span className={"inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[9px] font-bold " + verification.className}>
-                      <verification.Icon size={11} strokeWidth={2.2} /> {verification.label}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dfe7d8] bg-[#f7faef] px-2.5 py-1 text-[9px] font-bold text-[#405d25]">
-                      <RankIcon size={11} strokeWidth={2.1} /> {member.freelancer_rank}
-                    </span>{(member.credibility_badges ?? []).slice(0,2).map((badge) => <span key={badge} className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e8e3] bg-white px-2.5 py-1 text-[9px] font-semibold text-[#68736c]"><BadgeCheck size={10} /> {badge}</span>)}
+                  <div className="mile-card-credentials">
+                    <span className={`mile-credential mile-credential-verification is-${member.verification_status || "unverified"}`}>{verificationLabel}</span>
+                    <span className="mile-credential mile-credential-rank">{member.freelancer_rank || "New Freelancer"}</span>
+                    {(member.credibility_badges ?? []).slice(0,1).map((badge) => <span key={badge} className="mile-credential mile-credential-earned">{badge}</span>)}
                   </div>
                 </div>
                 <p className="mile-discovery-bio">{member.bio || member.services_offered || member.skills || "Visit this profile to learn more about their work, skills and experience."}</p>
