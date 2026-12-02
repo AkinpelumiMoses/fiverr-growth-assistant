@@ -3653,3 +3653,44 @@ body{background:var(--page);color:var(--ink)}
 @media(min-width:701px){
   .mile-discovery-carousel-controls{display:none!important}
 }
+
+
+/* Corrected mobile freelancer carousel: every slide occupies the full track width. */
+@media (max-width:700px){
+  .mile-discovery-grid{
+    box-sizing:border-box!important;
+    grid-auto-columns:100%!important;
+    gap:0!important;
+    padding:2px 0 10px!important;
+    scroll-padding-inline:0!important;
+  }
+  .mile-discovery-grid>.mile-discovery-card,
+  .mile-discovery-grid>.mile-discovery-skeleton{
+    box-sizing:border-box!important;
+    width:100%!important;
+    min-width:100%!important;
+    max-width:100%!important;
+    scroll-snap-align:start!important;
+  }
+  .mile-discovery-card{border-radius:16px!important}
+  .mile-discovery-card-body{padding:0 17px 17px!important}
+  .mile-discovery-card h3{font-size:16px!important}
+  .mile-discovery-niche{font-size:11px!important}
+  .mile-card-credentials{gap:7px!important;margin-top:11px!important}
+  .mile-credential{
+    display:inline-flex!important;
+    align-items:center!important;
+    gap:6px!important;
+    min-height:26px!important;
+    padding:6px 9px!important;
+    font-size:9px!important;
+    line-height:1.2!important;
+  }
+  .mile-credential svg{
+    display:block!important;
+    width:13px!important;
+    height:13px!important;
+    flex:0 0 13px!important;
+    stroke-width:2.2!important;
+  }
+}
