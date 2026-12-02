@@ -3809,10 +3809,10 @@ body{background:var(--page);color:var(--ink)}
   }
   .mile-card-credentials .mile-credential svg {
     display: block !important;
-    width: 16px !important;
-    height: 16px !important;
-    min-width: 16px !important;
-    flex: 0 0 16px !important;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    flex: 0 0 14px !important;
     stroke-width: 2 !important;
   }
   .mile-discovery-bio {
