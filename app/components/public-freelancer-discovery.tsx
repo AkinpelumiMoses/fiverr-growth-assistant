@@ -3,13 +3,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
-import { ArrowRight, ArrowUpRight, Search, Users, X, ChevronDown, Check, BriefcaseBusiness } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, Users, X, ChevronDown, Check, BriefcaseBusiness, ShieldCheck, Clock3, Sprout, TrendingUp, BadgeCheck, Shield, Crown } from "lucide-react";
 
 type Member = {
   id: string; display_name: string | null; primary_niche: string | null;
   avatar_url: string | null; cover_image_url: string | null; bio: string | null;
   skills: string | null; services_offered: string | null; experience_years: number | null;
-  availability_status: string | null; total_count: number;
+  availability_status: string | null; verification_status: "verified" | "pending" | "unverified"; freelancer_rank: "New Freelancer" | "Rising Freelancer" | "Established Freelancer" | "Trusted Freelancer" | "Elite Freelancer"; credibility_badges: string[]; total_count: number;
 };
 
 const nicheGroups = [
@@ -128,6 +128,20 @@ export default function PublicFreelancerDiscovery() {
           : error ? <p className="mile-discovery-empty" role="status">{error}</p>
           : members.length ? <div className="mile-discovery-grid">{members.map(member => {
             const initials = (member.display_name || "MILE").split(/\s+/).slice(0, 2).map(part => part[0]).join("").toUpperCase();
+            const verification = member.verification_status === "verified"
+              ? { label: "Verified", Icon: ShieldCheck, className: "border-[#bfe7c9] bg-[#effaf2] text-[#167542]" }
+              : member.verification_status === "pending"
+                ? { label: "Pending", Icon: Clock3, className: "border-[#ead9a8] bg-[#fff9e8] text-[#866b1e]" }
+                : { label: "Unverified", Icon: Shield, className: "border-[#dfe4e0] bg-[#f6f8f6] text-[#69736c]" };
+            const RankIcon = member.freelancer_rank === "Elite Freelancer"
+              ? Crown
+              : member.freelancer_rank === "Trusted Freelancer"
+                ? ShieldCheck
+                : member.freelancer_rank === "Established Freelancer"
+                  ? BadgeCheck
+                  : member.freelancer_rank === "Rising Freelancer"
+                    ? TrendingUp
+                    : Sprout;
             const skillTags = (member.skills || member.services_offered || "").split(/[,|•\n]/).map(value => value.trim()).filter(Boolean).slice(0, 2);
             const availability = member.availability_status === "open" ? "Open to work" : member.availability_status === "limited" ? "Limited availability" : "MILE member";
             return <article className="mile-discovery-card" key={member.id}>
@@ -137,16 +151,27 @@ export default function PublicFreelancerDiscovery() {
               </Link>}
               <div className="mile-discovery-card-body">
                 <div className="mile-discovery-card-identity"><div className="mile-discovery-avatar">{member.avatar_url ? <img src={member.avatar_url} alt={`${member.display_name || "Freelancer"} profile`} loading="lazy" /> : initials}</div><span className={member.availability_status === "open" ? "mile-member-status is-open" : "mile-member-status"}><i />{availability}</span></div>
-                <div className="mile-discovery-card-intro"><h3>{member.display_name || "MILE freelancer"}</h3><p className="mile-discovery-niche">{member.primary_niche || "Independent professional"}</p></div>
+                <div className="mile-discovery-card-intro">
+                  <h3>{member.display_name || "MILE freelancer"}</h3>
+                  <p className="mile-discovery-niche">{member.primary_niche || "Independent professional"}</p>
+                  <div className="mt-3 flex flex-wrap gap-1.5">
+                    <span className={"inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[9px] font-bold " + verification.className}>
+                      <verification.Icon size={11} strokeWidth={2.2} /> {verification.label}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[#dfe7d8] bg-[#f7faef] px-2.5 py-1 text-[9px] font-bold text-[#405d25]">
+                      <RankIcon size={11} strokeWidth={2.1} /> {member.freelancer_rank}
+                    </span>{(member.credibility_badges ?? []).slice(0,2).map((badge) => <span key={badge} className="inline-flex items-center gap-1.5 rounded-full border border-[#e4e8e3] bg-white px-2.5 py-1 text-[9px] font-semibold text-[#68736c]"><BadgeCheck size={10} /> {badge}</span>)}
+                  </div>
+                </div>
                 <p className="mile-discovery-bio">{member.bio || member.services_offered || member.skills || "Visit this profile to learn more about their work, skills and experience."}</p>
                 {skillTags.length > 0 && <div className="mile-discovery-skill-tags">{skillTags.map((tag, index) => <span key={`${tag}-${index}`}>{tag}</span>)}</div>}
                 <div className="mile-discovery-card-footer"><span>{typeof member.experience_years === "number" && member.experience_years > 0 ? `${member.experience_years}+ years experience` : "Independent professional"}</span><Link href={`/community/${member.id}`}>View profile <ArrowRight size={15} /></Link></div>
               </div>
             </article>;
           })}</div>
-          : <div className="mile-discovery-empty"><BriefcaseBusiness size={27} /><strong>{hasFilter ? "No matching members just yet." : "The network is taking shape."}</strong><p>{hasFilter ? "Try a broader term or choose another field. New professionals become visible as they make their profiles discoverable." : "Freelancers who choose to make their profiles discoverable will appear here."}</p>{hasFilter && <button type="button" onClick={() => { setSearch(""); setNiche(""); }}>Clear search and filters</button>}</div>}
+          : <div className="mile-discovery-empty"><BriefcaseBusiness size={27} /><strong>{hasFilter ? "No matching freelancers just yet." : "The network is taking shape."}</strong><p>{hasFilter ? "Try a broader term or choose another field. New freelancers appear as their MILE profiles take shape." : "Freelancers with a public MILE profile appear here, with verified members and established ranks surfaced first."}</p>{hasFilter && <button type="button" onClick={() => { setSearch(""); setNiche(""); }}>Clear search and filters</button>}</div>}
 
-        <div className="mile-discovery-bottom"><span>DISCOVER / CONNECT / COLLABORATE</span><p>Profiles appear here only when members choose to be discoverable.</p><Link href="/signup">Become part of MILE <ArrowRight size={15} /></Link></div>
+        <div className="mile-discovery-bottom"><span>DISCOVER / CONNECT / COLLABORATE</span><p>Everyone can be discovered. Verification and reputation help the right people stand out.</p><Link href="/signup">Become part of MILE <ArrowRight size={15} /></Link></div>
       </div>
     </section>
   );
