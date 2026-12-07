@@ -65,6 +65,55 @@ function MileThreeScene() {
   );
 }
 
+
+function MileCoachRobot() {
+  return (
+    <div className="ai-studio-robot-wrap" aria-label="MILE AI companion">
+      <svg viewBox="0 0 240 220" role="img" aria-labelledby="mile-robot-title" className="ai-studio-robot">
+        <title id="mile-robot-title">MILE AI companion robot</title>
+        <defs>
+          <radialGradient id="mileRobotGlow"><stop offset="0" stopColor="#d7f36a" stopOpacity=".34"/><stop offset="1" stopColor="#d7f36a" stopOpacity="0"/></radialGradient>
+          <linearGradient id="mileRobotShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff"/><stop offset=".48" stopColor="#d9dedb"/><stop offset="1" stopColor="#89918d"/></linearGradient>
+          <linearGradient id="mileRobotSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f7faf8"/><stop offset="1" stopColor="#9aa39e"/></linearGradient>
+          <linearGradient id="mileRobotDark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#343b38"/><stop offset="1" stopColor="#080b0a"/></linearGradient>
+          <linearGradient id="mileRobotGreen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f0ffad"/><stop offset=".5" stopColor="#d7f36a"/><stop offset="1" stopColor="#8dbb24"/></linearGradient>
+          <filter id="mileRobotShadow" x="-40%" y="-40%" width="180%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="7"/><feComponentTransfer><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <ellipse cx="120" cy="195" rx="83" ry="17" fill="url(#mileRobotGlow)"/>
+        <ellipse cx="120" cy="198" rx="54" ry="7" fill="#d7f36a" opacity=".12"/>
+        <g filter="url(#mileRobotShadow)" strokeLinejoin="round">
+          <path d="M83 128 L62 147 L51 177 Q49 186 58 190 L75 194 Q83 195 87 187 L105 153Z" fill="url(#mileRobotDark)" stroke="#59615c" strokeWidth="2"/>
+          <path d="M157 128 L178 146 L190 175 Q194 184 185 190 L168 194 Q160 195 156 187 L138 153Z" fill="url(#mileRobotDark)" stroke="#59615c" strokeWidth="2"/>
+          <path d="M76 112 Q120 99 164 112 L174 158 Q172 174 156 178 L84 178 Q68 174 66 158Z" fill="url(#mileRobotShell)" stroke="#89928d" strokeWidth="2"/>
+          <path d="M91 129 Q120 118 149 129 L145 166 L95 166Z" fill="url(#mileRobotDark)"/>
+          <path d="M108 143 L120 132 L132 143 L126 150 L120 145 L114 150Z" fill="url(#mileRobotGreen)"/>
+          <path d="M91 173 L149 173 L154 190 Q153 197 145 198 L95 198 Q87 197 86 190Z" fill="url(#mileRobotDark)" stroke="#5b635e" strokeWidth="2"/>
+          <path d="M99 185 L141 185" stroke="#d7f36a" strokeWidth="3" strokeLinecap="round" opacity=".9"/>
+          <path d="M68 133 Q55 133 51 145 L45 161 Q42 172 53 176 L65 179 Q73 179 77 169 L84 148Z" fill="url(#mileRobotSide)" stroke="#89928d" strokeWidth="2"/>
+          <path d="M172 133 Q185 133 189 145 L195 161 Q198 172 187 176 L175 179 Q167 179 163 169 L156 148Z" fill="url(#mileRobotSide)" stroke="#89928d" strokeWidth="2"/>
+          <circle cx="57" cy="158" r="8" fill="#111715" stroke="#d7f36a" strokeWidth="3"/>
+          <circle cx="183" cy="158" r="8" fill="#111715" stroke="#d7f36a" strokeWidth="3"/>
+          <path d="M78 35 Q80 12 120 12 Q160 12 162 35 L168 87 Q168 111 145 119 L95 119 Q72 111 72 87Z" fill="url(#mileRobotShell)" stroke="#8c9690" strokeWidth="2.5"/>
+          <path d="M83 42 Q85 25 120 25 Q155 25 157 42 L160 81 Q160 101 141 106 L99 106 Q80 101 80 81Z" fill="url(#mileRobotDark)" stroke="#252c28" strokeWidth="2"/>
+          <path d="M98 69 Q105 59 112 69" fill="none" stroke="#d7f36a" strokeWidth="5" strokeLinecap="round"/>
+          <path d="M128 69 Q135 59 142 69" fill="none" stroke="#d7f36a" strokeWidth="5" strokeLinecap="round"/>
+          <path d="M110 84 Q120 93 130 84" fill="none" stroke="#d7f36a" strokeWidth="3.5" strokeLinecap="round"/>
+          <path d="M72 48 Q58 45 56 60 L55 82 Q57 94 72 92 L79 82 L78 57Z" fill="url(#mileRobotDark)" stroke="#737d76" strokeWidth="2"/>
+          <path d="M168 48 Q182 45 184 60 L185 82 Q183 94 168 92 L161 82 L162 57Z" fill="url(#mileRobotDark)" stroke="#737d76" strokeWidth="2"/>
+          <path d="M62 64 Q66 55 72 63 L72 80 Q66 88 62 80Z" fill="none" stroke="#d7f36a" strokeWidth="3"/>
+          <path d="M178 64 Q174 55 168 63 L168 80 Q174 88 178 80Z" fill="none" stroke="#d7f36a" strokeWidth="3"/>
+          <path d="M93 17 Q120 3 147 17" fill="none" stroke="#fff" strokeWidth="5" strokeLinecap="round" opacity=".85"/>
+          <path d="M111 13 L120 8 L129 13" fill="none" stroke="url(#mileRobotGreen)" strokeWidth="5" strokeLinecap="round"/>
+        </g>
+        <path d="M27 96 Q13 79 27 60" fill="none" stroke="#d7f36a" strokeWidth="2" strokeLinecap="round" opacity=".45"/>
+        <path d="M213 96 Q227 79 213 60" fill="none" stroke="#d7f36a" strokeWidth="2" strokeLinecap="round" opacity=".45"/>
+      </svg>
+      <span className="ai-studio-robot-spark ai-studio-robot-spark-one" />
+      <span className="ai-studio-robot-spark ai-studio-robot-spark-two" />
+    </div>
+  );
+}
+
 export default function DashboardWorkspace() {
   const supabase = useMemo(() => createClient(), []);
   const [section, setSection] = useState<Section>("Overview");
@@ -1254,7 +1303,7 @@ export default function DashboardWorkspace() {
               <section className="ai-studio-chat flex h-[min(76dvh,820px)] min-h-[540px] min-w-0 flex-col overflow-hidden rounded-2xl xl:h-[720px]">
                 <div className="ai-studio-topline flex items-center justify-between px-5 py-4 md:px-7"><div className="flex min-w-0 items-center gap-3"><div className="ai-studio-avatar flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"><Bot size={19}/></div><div className="min-w-0"><p className="text-sm font-semibold">MILE Growth Coach</p><p className="mt-1 flex items-center gap-1.5 text-[10px]"><span className="ai-studio-live-dot"/> Ready to help you move forward</p></div></div><span className="ai-studio-private hidden items-center gap-1.5 text-[10px] sm:inline-flex"><ShieldCheck size={13}/> Private workspace</span></div>
                 <div className="ai-studio-messages min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-6 md:px-8 md:py-8">
-                  {!coachMessages.length && <div className="ai-studio-welcome mx-auto flex min-h-full max-w-[690px] flex-col items-center justify-center px-1 py-8 text-center"><div className="ai-studio-welcome-mark mb-6 flex h-[58px] w-[58px] items-center justify-center rounded-[20px]"><Compass size={25}/></div><p className="ai-studio-eyebrow mb-3">YOUR NEXT MOVE STARTS HERE</p><h3 className="max-w-xl text-[30px] font-semibold leading-[1.12] tracking-[-0.045em] sm:text-[40px]">Let's grow your freelance business.</h3><p className="mt-4 max-w-[470px] text-[13px] leading-6">Ask a question, work through a challenge, or get a practical plan. Your coach can use the information you've saved in MILE to make its guidance more relevant.</p><div className="mt-8 grid w-full grid-cols-1 gap-3 text-left sm:grid-cols-2"><button onClick={()=>setCoachInput("Review my current services and tell me the three most important improvements to make.")} className="ai-studio-suggestion"><span className="ai-studio-suggestion-icon"><BriefcaseBusiness size={17}/></span><span><strong>Improve my services</strong><small>Make your offer clearer and stronger</small></span><ArrowUpRight size={15} className="ai-studio-suggestion-arrow"/></button><button onClick={()=>setCoachInput("Look at my saved performance data. What is the biggest issue I should investigate first?")} className="ai-studio-suggestion"><span className="ai-studio-suggestion-icon"><ChartNoAxesCombined size={17}/></span><span><strong>Understand my metrics</strong><small>Find the signal in your performance</small></span><ArrowUpRight size={15} className="ai-studio-suggestion-arrow"/></button><button onClick={()=>setCoachInput("Review my Growth Plan and help me choose the most important next action.")} className="ai-studio-suggestion"><span className="ai-studio-suggestion-icon"><Target size={17}/></span><span><strong>Choose my next step</strong><small>Turn your goals into action</small></span><ArrowUpRight size={15} className="ai-studio-suggestion-arrow"/></button><button onClick={()=>setCoachInput("Help me improve my positioning and attract better-fit clients across the platforms I use.")} className="ai-studio-suggestion"><span className="ai-studio-suggestion-icon"><Lightbulb size={17}/></span><span><strong>Strengthen my positioning</strong><small>Reach clients who value your work</small></span><ArrowUpRight size={15} className="ai-studio-suggestion-arrow"/></button></div></div>}
+                  {!coachMessages.length && <div className="ai-studio-welcome mx-auto flex min-h-full max-w-[690px] flex-col items-center justify-center px-1 py-8 text-center"><MileCoachRobot /><p className="ai-studio-eyebrow mb-3">YOUR NEXT MOVE STARTS HERE</p><h3 className="max-w-xl text-[30px] font-semibold leading-[1.12] tracking-[-0.045em] sm:text-[40px]">Let's grow your freelance business.</h3><p className="mt-4 max-w-[470px] text-[13px] leading-6">Ask a question, work through a challenge, or get a practical plan. Your coach can use the information you've saved in MILE to make its guidance more relevant.</p><div className="mt-8 grid w-full grid-cols-1 gap-3 text-left sm:grid-cols-2"><button onClick={()=>setCoachInput("Review my current services and tell me the three most important improvements to make.")} className="ai-studio-suggestion"><span className="ai-studio-suggestion-icon"><BriefcaseBusiness size={17}/></span><span><strong>Improve my services</strong><small>Make your offer clearer and stronger</small></span><ArrowUpRight size={15} className="ai-studio-suggestion-arrow"/></button><button onClick={()=>setCoachInput("Look at my saved performance data. What is the biggest issue I should investigate first?")} className="ai-studio-suggestion"><span className="ai-studio-suggestion-icon"><ChartNoAxesCombined size={17}/></span><span><strong>Understand my metrics</strong><small>Find the signal in your performance</small></span><ArrowUpRight size={15} className="ai-studio-suggestion-arrow"/></button><button onClick={()=>setCoachInput("Review my Growth Plan and help me choose the most important next action.")} className="ai-studio-suggestion"><span className="ai-studio-suggestion-icon"><Target size={17}/></span><span><strong>Choose my next step</strong><small>Turn your goals into action</small></span><ArrowUpRight size={15} className="ai-studio-suggestion-arrow"/></button><button onClick={()=>setCoachInput("Help me improve my positioning and attract better-fit clients across the platforms I use.")} className="ai-studio-suggestion"><span className="ai-studio-suggestion-icon"><Lightbulb size={17}/></span><span><strong>Strengthen my positioning</strong><small>Reach clients who value your work</small></span><ArrowUpRight size={15} className="ai-studio-suggestion-arrow"/></button></div></div>}
                   <div className="mx-auto flex w-full max-w-[790px] flex-col gap-7">{coachMessages.map((item,index)=><div key={index} className={item.role==="user"?"ai-studio-message ai-studio-user ml-auto max-w-[90%] rounded-2xl p-4 sm:max-w-[82%] md:p-5":"ai-studio-message ai-studio-assistant mr-auto w-full max-w-full"}><p className="mb-2 flex items-center gap-2 text-[11px] font-semibold"><span className="ai-studio-message-mark">{item.role==="user"?"Y":<Bot size={13}/>}</span>{item.role==="user"?"You":"MILE Growth Coach"}</p><div className="whitespace-pre-wrap text-[14px] leading-[1.8]">{item.content}</div>{item.attachments?.length ? <div className="mt-3 flex flex-wrap gap-2">{item.attachments.map((file,i)=><a key={i} href={file.url} target="_blank" rel="noreferrer" className="ai-studio-file-link inline-flex items-center gap-2 rounded-lg px-3 py-2 text-[11px] font-semibold"><FileSearch size={13}/>{file.name}</a>)}</div> : null}</div>)}</div>
                   {coachLoading && <div className="mx-auto flex w-full max-w-[790px] items-center gap-3 py-2 text-xs"><span className="ai-studio-thinking-dot"/>{uploadingAttachments?"Uploading your files…":"MILE is thinking…"}</div>}
                 </div>
