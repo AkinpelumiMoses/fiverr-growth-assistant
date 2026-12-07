@@ -4501,3 +4501,16 @@ body{background:var(--page);color:var(--ink)}
 @keyframes mileRobotSpark{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
 @media(max-width:700px){.ai-studio-robot-wrap{width:min(100%,210px);height:158px;margin-bottom:7px}.ai-studio-robot{max-width:205px}}
 @media(prefers-reduced-motion:reduce){.ai-studio-robot,.ai-studio-robot-spark{animation:none!important}}
+
+
+/* Keep the AI Coach composer visible when the mobile keyboard is open. */
+@media(max-width:700px){
+  .workspace-content:has(.ai-studio-shell)>.ai-studio-shell,
+  .workspace-content:has(.ai-studio-shell) .ai-studio-shell{
+    height:calc(var(--mile-visual-height, 100dvh) - 68px)!important;
+    min-height:0!important;
+  }
+  .ai-studio-chat{min-height:0!important;}
+  .ai-studio-textarea{font-size:16px!important;max-height:112px!important;}
+  .ai-studio-messages{-webkit-overflow-scrolling:touch!important;}
+}
