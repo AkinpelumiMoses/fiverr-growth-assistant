@@ -119,6 +119,29 @@ export default function DashboardWorkspace() {
   const [section, setSection] = useState<Section>("Overview");
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Track the actually visible mobile viewport so the AI Coach composer stays above the on-screen keyboard.
+  useEffect(() => {
+    if (section !== "AI Growth Coach") {
+      document.documentElement.style.removeProperty("--mile-visual-height");
+      return;
+    }
+    const viewport = window.visualViewport;
+    const updateVisibleHeight = () => {
+      const height = viewport?.height ?? window.innerHeight;
+      document.documentElement.style.setProperty("--mile-visual-height", `${height}px`);
+    };
+    updateVisibleHeight();
+    viewport?.addEventListener("resize", updateVisibleHeight);
+    viewport?.addEventListener("scroll", updateVisibleHeight);
+    window.addEventListener("resize", updateVisibleHeight);
+    return () => {
+      viewport?.removeEventListener("resize", updateVisibleHeight);
+      viewport?.removeEventListener("scroll", updateVisibleHeight);
+      window.removeEventListener("resize", updateVisibleHeight);
+      document.documentElement.style.removeProperty("--mile-visual-height");
+    };
+  }, [section]);
+
   // Start each workspace section at the top instead of carrying over the previous scroll position.
   useEffect(() => {
     window.scrollTo(0, 0);
