@@ -4488,3 +4488,16 @@ body{background:var(--page);color:var(--ink)}
     padding-bottom:max(12px,env(safe-area-inset-bottom))!important;
   }
 }
+
+
+/* MILE AI Coach mascot */
+.ai-studio-robot-wrap{position:relative;display:flex;width:min(100%,260px);height:190px;align-items:center;justify-content:center;margin:0 auto 12px;isolation:isolate}
+.ai-studio-robot-wrap:before{position:absolute;inset:15% 13%;z-index:-1;border-radius:50%;background:radial-gradient(circle,rgba(215,243,106,.17),rgba(215,243,106,.045) 48%,transparent 72%);content:"";filter:blur(12px)}
+.ai-studio-robot{position:relative;z-index:1;width:100%;height:100%;max-width:240px;overflow:visible;filter:drop-shadow(0 12px 24px rgba(0,0,0,.42));animation:mileRobotFloat 4.8s ease-in-out infinite}
+.ai-studio-robot-spark{position:absolute;z-index:0;width:5px;height:5px;border-radius:50%;background:#d7f36a;box-shadow:0 0 14px 3px rgba(215,243,106,.5);animation:mileRobotSpark 3.2s ease-in-out infinite}
+.ai-studio-robot-spark-one{top:27%;right:13%}
+.ai-studio-robot-spark-two{bottom:27%;left:14%;width:4px;height:4px;animation-delay:1.3s}
+@keyframes mileRobotFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes mileRobotSpark{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+@media(max-width:700px){.ai-studio-robot-wrap{width:min(100%,210px);height:158px;margin-bottom:7px}.ai-studio-robot{max-width:205px}}
+@media(prefers-reduced-motion:reduce){.ai-studio-robot,.ai-studio-robot-spark{animation:none!important}}
