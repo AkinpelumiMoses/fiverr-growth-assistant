@@ -4514,3 +4514,22 @@ body{background:var(--page);color:var(--ink)}
   .ai-studio-textarea{font-size:16px!important;max-height:112px!important;}
   .ai-studio-messages{-webkit-overflow-scrolling:touch!important;}
 }
+
+
+/* MILE dashboard: every top-level menu occupies the full workspace width */
+.workspace-main{width:100%;min-width:0}
+.workspace-content{width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important}
+.workspace-content>div[class*="max-w-"],
+.workspace-content>section[class*="max-w-"]{
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+.workspace-sidebar .mt-4.space-y-2>button{
+  justify-content:flex-start!important;
+  gap:12px!important;
+  padding-left:12px!important;
+  padding-right:12px!important;
+  text-align:left!important;
+}
