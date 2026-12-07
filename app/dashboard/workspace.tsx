@@ -9,7 +9,7 @@ import CompetitorResearch from "@/app/dashboard/competitor-research";
 import PerformanceDoctor from "@/app/dashboard/performance-doctor";
 import { signOut } from "@/app/auth/actions";
 import {
-  Activity, ArrowUpRight, Bot, BriefcaseBusiness, ChartNoAxesCombined, Users, Bell,
+  Activity, ArrowUpRight, Eye, Bot, BriefcaseBusiness, ChartNoAxesCombined, Users, Bell,
   CheckCircle2, FileSearch, LayoutDashboard, Lightbulb, LogOut, Menu,
   Plus, Search, Settings, ShieldCheck, Target, TrendingUp, X, Mic, Square, Play,
   UserRound, Trash2, ExternalLink, MessageCircle, Paperclip, Send, AudioLines, LoaderCircle, Compass, Handshake, Inbox, Bookmark, CircleHelp, Camera
