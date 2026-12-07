@@ -7,7 +7,7 @@ export const maxDuration = 60;
 type RequestBody = {
   mode?: "gig-analysis" | "coach";
   gigId?: string;
-  gig?: { title?: string; description?: string; tags?: string };
+  gig?: { title?: string; description?: string; tags?: string; category?: string; price?: string; currency?: string };
   message?: string;
   history?: { role: "user" | "assistant"; content: string }[];
   attachments?: { path: string; name: string; mimeType: string; size: number }[];
@@ -63,6 +63,9 @@ export async function POST(request: Request) {
       const title = typeof submitted.title === "string" ? submitted.title.trim().slice(0, 180) : savedGig?.title ?? "";
       const description = typeof submitted.description === "string" ? submitted.description.trim().slice(0, 6000) : savedGig?.description ?? "";
       const tags = typeof submitted.tags === "string" ? submitted.tags.slice(0, 600) : (savedGig?.tags ?? []).join(", ");
+      const category = typeof submitted.category === "string" ? submitted.category.trim().slice(0, 120) : savedGig?.category ?? "";
+      const price = typeof submitted.price === "string" ? submitted.price.trim().slice(0, 30) : savedGig?.starting_price == null ? "" : String(savedGig.starting_price);
+      const currency = typeof submitted.currency === "string" ? submitted.currency.trim().slice(0, 8) : savedGig?.currency ?? "USD";
       if (!title || !description) {
         return NextResponse.json({ error: "Add a gig title and description before requesting an AI review." }, { status: 400 });
       }
@@ -75,7 +78,7 @@ export async function POST(request: Request) {
         category: savedGig?.category ?? null, starting_price: savedGig?.starting_price ?? null,
         currency: savedGig?.currency ?? null, status: savedGig?.status ?? "manual review",
       };
-      taskPrompt = `Review this seller's Fiverr gig. Analyse buyer clarity, offer positioning, specificity, description structure, trust signals, deliverables, tags relevance and likely buyer objections. Do not infer ranking or search-volume data. Give: (1) concise overall diagnosis, (2) strengths, (3) priority issues with reasons, (4) a suggested improved title, (5) a rewritten description only if the existing description gives enough information—do not invent credentials or deliverables, (6) tag ideas labelled as hypotheses to validate, (7) three practical next actions. If information is missing, say exactly what is missing.\n\nGig data:\n${JSON.stringify(reviewGig)}`;
+      taskPrompt = `Review this seller's Fiverr gig. Analyse buyer clarity, offer positioning, specificity, description structure, trust signals, deliverables, tag relevance, category fit, entry-price context and likely buyer objections. Assess price only in relation to the stated scope and deliverables; do not call a price cheap, expensive or competitive without adequate context. Do not infer ranking or search-volume data. Give: (1) concise overall diagnosis, (2) strengths, (3) priority issues with reasons, (4) a suggested improved title, (5) a rewritten description only if the existing description gives enough information—do not invent credentials or deliverables, (6) tag ideas labelled as hypotheses to validate, (7) three practical next actions, ordered by impact and effort, and (8) a short visual/portfolio checklist the seller should self-check (do not claim to have seen their gig image). If information is missing, say exactly what is missing.\n\nGig data:\n${JSON.stringify(reviewGig)}`;
     } else {
       const message = typeof body.message === "string" ? body.message.trim().slice(0, 2000) : "";
       if (!message && (!Array.isArray(body.attachments) || body.attachments.length === 0)) return NextResponse.json({ error: "Write a message or attach a file for your growth coach to review." }, { status: 400 });
