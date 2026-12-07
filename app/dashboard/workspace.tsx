@@ -6,6 +6,7 @@ import CommunityPage from "@/app/community/page";
 import MileFirstVisitTour from "@/app/components/mile-first-visit-tour";
 import KeywordResearch from "@/app/dashboard/keyword-research";
 import CompetitorResearch from "@/app/dashboard/competitor-research";
+import PerformanceDoctor from "@/app/dashboard/performance-doctor";
 import { signOut } from "@/app/auth/actions";
 import {
   Activity, ArrowUpRight, Bot, BriefcaseBusiness, ChartNoAxesCombined, Users, Bell,
@@ -1083,6 +1084,7 @@ export default function DashboardWorkspace() {
             </div>
           </>}
           {section === "Performance" && <div className="mile-performance space-y-5">
+            <PerformanceDoctor gigs={gigs.map(({id,title})=>({id,title}))} />
             <div className="mb-7"><p className="text-xs font-bold text-[var(--accent)]">PERFORMANCE TRACKING</p><h2 className="workspace-page-title mt-2 text-4xl font-extrabold md:text-5xl">Know what is working.</h2><p className="mt-2 max-w-2xl text-sm leading-6 text-[var(--muted)]">Record your marketplace figures, compare snapshots and use the patterns to decide what to improve next. MILE does not fetch private platform analytics automatically.</p></div>
             <div className="mb-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
               <div className="rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-4"><p className="text-[11px] font-semibold text-[var(--muted)]">IMPRESSIONS RECORDED</p><p className="mt-2 text-2xl font-extrabold tabular-nums">{totals.impressions.toLocaleString()}</p><p className="mt-1 text-[10px] text-[var(--muted)]">Across saved snapshots</p></div>
