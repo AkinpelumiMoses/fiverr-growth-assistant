@@ -4421,3 +4421,70 @@ body{background:var(--page);color:var(--ink)}
 @media(max-height:700px) and (min-width:701px){
  .ai-studio-chat{height: min(680px, calc(100dvh - 230px))!important;min-height:460px!important}
 }
+
+
+/* MILE AI Coach — true edge-to-edge mobile workspace */
+@media(max-width:700px){
+  .workspace-content:has(> .ai-studio-shell),
+  .workspace-content:has(> :has(> .ai-studio-shell)){
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  .workspace-content:has(.ai-studio-shell){
+    width:100%!important;
+    max-width:none!important;
+    margin:0!important;
+    padding:0!important;
+  }
+  .workspace-content:has(.ai-studio-shell)>.ai-studio-shell,
+  .workspace-content:has(.ai-studio-shell) .ai-studio-shell{
+    width:100%!important;
+    max-width:none!important;
+    min-height:calc(100dvh - 68px)!important;
+    height:calc(100dvh - 68px)!important;
+    margin:0!important;
+    padding:12px 12px max(10px,env(safe-area-inset-bottom))!important;
+    border:0!important;
+    border-radius:0!important;
+    box-shadow:none!important;
+    display:flex!important;
+    flex-direction:column!important;
+    overflow:hidden!important;
+  }
+  .ai-studio-heading{
+    flex:0 0 auto!important;
+    margin:0 0 10px!important;
+    padding:2px 2px 12px!important;
+  }
+  .ai-studio-layout{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    height:auto!important;
+    display:flex!important;
+    flex-direction:column!important;
+    gap:0!important;
+  }
+  .ai-studio-chat{
+    flex:1 1 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    min-height:0!important;
+    height:100%!important;
+    max-height:none!important;
+    border-radius:12px!important;
+    display:flex!important;
+    flex-direction:column!important;
+  }
+  .ai-studio-messages{
+    flex:1 1 auto!important;
+    min-height:0!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+  }
+  .ai-studio-compose{
+    flex:0 0 auto!important;
+    padding-bottom:max(12px,env(safe-area-inset-bottom))!important;
+  }
+}
