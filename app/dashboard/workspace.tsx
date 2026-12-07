@@ -11,8 +11,8 @@ import { signOut } from "@/app/auth/actions";
 import {
   Activity, ArrowUpRight, Eye, Bot, BriefcaseBusiness, ChartNoAxesCombined, Users, Bell,
   CheckCircle2, FileSearch, LayoutDashboard, Lightbulb, LogOut, Menu,
-  Plus, Search, Settings, ShieldCheck, Target, TrendingUp, X, Mic, Square, Play,
-  UserRound, Trash2, ExternalLink, MessageCircle, Paperclip, Send, AudioLines, LoaderCircle, Compass, Handshake, Inbox, Bookmark, CircleHelp, Camera
+  Plus, Search, Settings, ShieldCheck, Target, TrendingUp, X, Play,
+  UserRound, Trash2, ExternalLink, MessageCircle, Paperclip, Send, LoaderCircle, Compass, Handshake, Inbox, Bookmark, CircleHelp, Camera
 } from "lucide-react";
 
 type Section = "Overview" | "Community" | "My Gigs" | "Gig Analyzer" | "Performance" | "Growth Plan" | "Profile" | "Settings" | "AI Growth Coach" | "Keyword Research" | "Competitor Research";
@@ -185,14 +185,6 @@ export default function DashboardWorkspace() {
   const [coachMessages, setCoachMessages] = useState<{ role: "user" | "assistant"; content: string; attachments?: { path?: string; name: string; mimeType: string; size: number; url?: string }[] }[]>([]);
   const [activeConversationId, setActiveConversationId] = useState<string | null>(null);
   const [coachAttachments, setCoachAttachments] = useState<File[]>([]);
-  const [voiceRecording, setVoiceRecording] = useState(false);
-  const [voiceBusy, setVoiceBusy] = useState(false);
-  const [voicePreviewUrl, setVoicePreviewUrl] = useState<string | null>(null);
-  const [voiceBlob, setVoiceBlob] = useState<Blob | null>(null);
-  const [voiceSeconds, setVoiceSeconds] = useState(0);
-  const recorderRef = useRef<MediaRecorder | null>(null);
-  const voiceChunksRef = useRef<Blob[]>([]);
-  const voiceTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [chatHistoryLoading, setChatHistoryLoading] = useState(false);
   const [coachHistoryOpen, setCoachHistoryOpen] = useState(false);
   const [historyPreview, setHistoryPreview] = useState<{ id: string; title: string; messages: { role: "user" | "assistant"; content: string; attachments?: { path?: string; name: string; mimeType: string; size: number; url?: string }[] }[]; updatedAt: string } | null>(null);
@@ -485,129 +477,6 @@ export default function DashboardWorkspace() {
     } finally { setUploadingAttachments(false); setCoachLoading(false); }
   }
 
-
-  function clearVoicePreview() {
-    if (voicePreviewUrl) URL.revokeObjectURL(voicePreviewUrl);
-    setVoicePreviewUrl(null); setVoiceBlob(null); setVoiceSeconds(0);
-  }
-
-  async function startVoiceRecording() {
-    if (typeof window === "undefined" || !navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
-      setNotice("Voice recording is not supported by this browser. Try a recent version of Chrome.");
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mimeType = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4"].find((type) => MediaRecorder.isTypeSupported(type));
-      const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
-      voiceChunksRef.current = [];
-      recorder.ondataavailable = (event) => { if (event.data.size) voiceChunksRef.current.push(event.data); };
-      recorder.onstop = () => {
-        stream.getTracks().forEach((track) => track.stop());
-        const blob = new Blob(voiceChunksRef.current, { type: recorder.mimeType || "audio/webm" });
-        if (blob.size) {
-          const url = URL.createObjectURL(blob);
-          setVoiceBlob(blob); setVoicePreviewUrl(url);
-        }
-      };
-      recorderRef.current = recorder;
-      recorder.start(500);
-      setVoiceRecording(true); setVoiceSeconds(0);
-      voiceTimerRef.current = setInterval(() => setVoiceSeconds((seconds) => {
-        if (seconds >= 119) { if (recorder.state === "recording") recorder.stop(); setVoiceRecording(false); if (voiceTimerRef.current) clearInterval(voiceTimerRef.current); voiceTimerRef.current = null; return 120; }
-        return seconds + 1;
-      }), 1000);
-    } catch {
-      setNotice("Microphone access was blocked. Allow microphone access in your browser and try again.");
-    }
-  }
-
-  function stopVoiceRecording() {
-    if (recorderRef.current?.state === "recording") recorderRef.current.stop();
-    setVoiceRecording(false);
-    if (voiceTimerRef.current) clearInterval(voiceTimerRef.current);
-    voiceTimerRef.current = null;
-  }
-
-  async function convertVoiceToWav(blob: Blob): Promise<Blob> {
-    const audioContext = new AudioContext();
-    try {
-      const decoded = await audioContext.decodeAudioData(await blob.arrayBuffer());
-      const sampleRate = 16000;
-      const frameCount = Math.ceil(decoded.duration * sampleRate);
-      const offline = new OfflineAudioContext(1, frameCount, sampleRate);
-      const source = offline.createBufferSource();
-      source.buffer = decoded;
-      source.connect(offline.destination);
-      const rendered = await offline.startRendering();
-      const samples = rendered.getChannelData(0);
-      const wavBuffer = new ArrayBuffer(44 + samples.length * 2);
-      const view = new DataView(wavBuffer);
-      const writeText = (offset: number, value: string) => {
-        for (let index = 0; index < value.length; index++) view.setUint8(offset + index, value.charCodeAt(index));
-      };
-      writeText(0, "RIFF");
-      view.setUint32(4, 36 + samples.length * 2, true);
-      writeText(8, "WAVE");
-      writeText(12, "fmt ");
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true);
-      writeText(36, "data");
-      view.setUint32(40, samples.length * 2, true);
-      for (let index = 0; index < samples.length; index++) {
-        const sample = Math.max(-1, Math.min(1, samples[index]));
-        view.setInt16(44 + index * 2, sample < 0 ? sample * 0x8000 : sample * 0x7fff, true);
-      }
-      return new Blob([wavBuffer], { type: "audio/wav" });
-    } finally {
-      await audioContext.close().catch(() => undefined);
-    }
-  }
-
-  async function transcribeVoiceNote() {
-    if (!voiceBlob || voiceBusy || coachLoading) return;
-    setVoiceBusy(true); setNotice("");
-    try {
-      const compatibleAudio = await convertVoiceToWav(voiceBlob);
-      const bytes = new Uint8Array(await compatibleAudio.arrayBuffer());
-      let binary = "";
-      for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-      const audioBase64 = btoa(binary);
-      const response = await fetch("/api/ai/transcribe", {
-        method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ audioBase64, mimeType: "audio/wav" }),
-      });
-      const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Your voice note could not be transcribed.");
-      const transcript = typeof result.transcript === "string" ? result.transcript.trim() : "";
-      if (!transcript) throw new Error("I couldn't hear clear speech in that recording. Please try again.");
-      // Never send an AI-generated transcript without letting the user verify it.
-      // Put the transcript in the composer so it can be corrected before submission.
-      setCoachInput(transcript);
-      clearVoicePreview();
-      setNotice("Transcript ready. Review the text, correct anything that is wrong, then press Send.");
-    } catch (error) {
-      setNotice(error instanceof Error ? error.message : "Unable to process this voice note.");
-    } finally { setVoiceBusy(false); }
-  }
-
-  async function sendVoiceAudioToCoach() {
-    if (!voiceBlob || voiceBusy || coachLoading) return;
-    // Send voice through the same text-based coach path after reliable transcription.
-    // This avoids the extra failure point of asking the final coach response to process audio.
-    await transcribeVoiceNote();
-  }
-
-  useEffect(() => () => {
-    if (voiceTimerRef.current) clearInterval(voiceTimerRef.current);
-    if (voicePreviewUrl) URL.revokeObjectURL(voicePreviewUrl);
-    if (recorderRef.current?.state === "recording") recorderRef.current.stop();
-  }, [voicePreviewUrl]);
 
   async function openCoachChat(id: string) {
     setActiveConversationId(id); setSection("AI Growth Coach"); setMobileOpen(false); setNotice("");
@@ -1334,28 +1203,14 @@ export default function DashboardWorkspace() {
       placeholder="Ask MILE anything about growing your freelance business…"
       className="ai-studio-textarea max-h-40 min-h-[58px] w-full resize-none bg-transparent py-1 text-[14px] leading-6 outline-none"
     />
-    {voicePreviewUrl && <audio controls src={voicePreviewUrl} className="mt-2 h-9 w-full max-w-[280px]" /> }
     <div className="mt-2 flex items-center gap-1.5 sm:gap-2">
       <label title="Attach files" aria-label="Attach files" className="ai-studio-control flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition">
         <Paperclip size={19} />
         <input type="file" multiple accept=".pdf,.txt,.md,.csv,.json,.jpg,.jpeg,.png,.webp,.gif" className="hidden" onChange={(event) => { const files = Array.from(event.target.files ?? []); const valid = files.filter(file => file.size <= 10 * 1024 * 1024); if (files.length !== valid.length) setNotice("Each file must be 10 MB or smaller."); setCoachAttachments(old => [...old, ...valid].slice(0, 5)); event.target.value = ""; }} />
       </label>
-      {voiceRecording ? (
-        <button type="button" onClick={stopVoiceRecording} title="Stop recording" aria-label="Stop recording" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-50 text-red-600 hover:bg-red-100"><Square size={16} /></button>
-      ) : (
-        <button type="button" onClick={startVoiceRecording} disabled={voiceBusy || coachLoading} title="Record voice note" aria-label="Record voice note" className="ai-studio-control flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition disabled:opacity-40"><Mic size={19} /></button>
-      )}
-      <span className="mr-auto hidden text-[11px] text-[#929992] sm:inline">{voiceRecording ? `Recording ${Math.floor(voiceSeconds / 60)}:${String(voiceSeconds % 60).padStart(2, "0")}` : voiceBusy ? "Processing voice note…" : "Attach or record"}</span>
-      {voicePreviewUrl ? (
-        <>
-          <button type="button" onClick={transcribeVoiceNote} disabled={voiceBusy || coachLoading} title="Transcribe and send" aria-label="Transcribe and send" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#6b7280] hover:bg-[#f1f3f1] disabled:opacity-40"><AudioLines size={18} /></button>
-          <button type="button" onClick={sendVoiceAudioToCoach} disabled={voiceBusy || coachLoading} title="Send voice note" aria-label="Send voice note" className="ai-studio-send flex h-10 w-10 shrink-0 items-center justify-center rounded-full disabled:opacity-40"><Send size={17} /></button>
-          <button type="button" onClick={clearVoicePreview} title="Discard recording" aria-label="Discard recording" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#929992] hover:bg-red-50 hover:text-red-600"><X size={17} /></button>
-        </>
-      ) : (
-        <button type="submit" disabled={coachLoading || (!coachInput.trim() && !coachAttachments.length)} title="Send message" aria-label="Send message" className="ai-studio-send flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition disabled:cursor-not-allowed disabled:opacity-40">{coachLoading ? <LoaderCircle size={18} className="animate-spin" /> : <Send size={17} />}</button>
-      )}
-    </div>
+      <span className="mr-auto hidden text-[11px] text-[#929992] sm:inline">Attach files or send a message</span>
+      <button type="submit" disabled={coachLoading || (!coachInput.trim() && !coachAttachments.length)} title="Send message" aria-label="Send message" className="ai-studio-send flex h-10 w-10 shrink-0 items-center justify-center rounded-full transition disabled:cursor-not-allowed disabled:opacity-40">{coachLoading ? <LoaderCircle size={18} className="animate-spin" /> : <Send size={17} />}</button>
+    </div>    </div>
     <p className="mt-1 px-2 text-center text-[10px] text-[#9aa19a]">Enter to send · Shift + Enter for a new line</p>
   </div>
 </form>
