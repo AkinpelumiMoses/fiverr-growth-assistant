@@ -146,6 +146,8 @@ export default function DashboardWorkspace() {
   const voiceTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const [chatHistoryLoading, setChatHistoryLoading] = useState(false);
   const [coachHistoryOpen, setCoachHistoryOpen] = useState(false);
+  const [historyPreview, setHistoryPreview] = useState<{ id: string; title: string; messages: { role: "user" | "assistant"; content: string; attachments?: { path?: string; name: string; mimeType: string; size: number; url?: string }[] }[]; updatedAt: string } | null>(null);
+  const [historyPreviewLoading, setHistoryPreviewLoading] = useState(false);
   const [uploadingAttachments, setUploadingAttachments] = useState(false);
   const [coachHistory, setCoachHistory] = useState<{ id: string; title: string; messages: { role: "user" | "assistant"; content: string; attachments?: { path?: string; name: string; mimeType: string; size: number; url?: string }[] }[]; updatedAt: string }[]>([]);
 
@@ -568,6 +570,27 @@ export default function DashboardWorkspace() {
       return { role: item.role as "user" | "assistant", content: item.content, attachments };
     }));
     setCoachMessages(restored);
+  }
+
+  async function previewCoachChat(id: string) {
+    const conversation = coachHistory.find((item) => item.id === id);
+    if (!conversation) return;
+    setHistoryPreview({ ...conversation, messages: [] });
+    setHistoryPreviewLoading(true);
+    const { data, error } = await supabase.from("ai_messages").select("role,content,attachments").eq("conversation_id", id).order("created_at", { ascending: true });
+    if (error) {
+      setNotice(error.message);
+      setHistoryPreview(null);
+      setHistoryPreviewLoading(false);
+      return;
+    }
+    const restored = await Promise.all((data ?? []).map(async (item) => {
+      const files = Array.isArray(item.attachments) ? item.attachments as {path:string;name:string;mimeType:string;size:number}[] : [];
+      const attachments = await Promise.all(files.map(async (file) => { const { data: signed } = await supabase.storage.from("ai-attachments").createSignedUrl(file.path, 300); return { ...file, url: signed?.signedUrl }; }));
+      return { role: item.role as "user" | "assistant", content: item.content, attachments };
+    }));
+    setHistoryPreview({ ...conversation, messages: restored });
+    setHistoryPreviewLoading(false);
   }
 
   async function startNewCoachChat() {
@@ -1225,7 +1248,7 @@ export default function DashboardWorkspace() {
                 <div className="flex-1 space-y-1 overflow-y-auto p-3">
                   {chatHistoryLoading && <p className="p-3 text-xs">Loading history…</p>}
                   {!chatHistoryLoading && !coachHistory.length && <p className="p-4 text-xs leading-6">Your saved AI conversations will appear here.</p>}
-                  {coachHistory.map((chat)=><div key={chat.id} className={`ai-studio-history-item group flex items-center gap-1 rounded-xl ${activeConversationId===chat.id?"is-active":""}`}><button onClick={()=>{openCoachChat(chat.id);setCoachHistoryOpen(false)}} className="min-w-0 flex-1 px-3 py-3.5 text-left"><span className="block truncate text-xs font-semibold">{chat.title}</span><span className="mt-1.5 block text-[10px]">{new Date(chat.updatedAt).toLocaleDateString()}</span></button><button onClick={()=>deleteCoachChat(chat.id)} title="Delete conversation" aria-label="Delete conversation" className="ai-studio-icon-button mr-2 rounded-lg p-2 opacity-0 group-hover:opacity-100 focus:opacity-100"><Trash2 size={14}/></button></div>)}
+                  {coachHistory.map((chat)=><div key={chat.id} className={`ai-studio-history-item group flex items-center gap-1 rounded-xl ${activeConversationId===chat.id?"is-active":""}`}><button onClick={()=>{void previewCoachChat(chat.id)}} className="min-w-0 flex-1 px-3 py-3.5 text-left"><span className="block truncate text-xs font-semibold">{chat.title}</span><span className="mt-1.5 block text-[10px]">{new Date(chat.updatedAt).toLocaleDateString()}</span></button><button onClick={()=>deleteCoachChat(chat.id)} title="Delete conversation" aria-label="Delete conversation" className="ai-studio-icon-button mr-2 rounded-lg p-2 opacity-0 group-hover:opacity-100 focus:opacity-100"><Trash2 size={14}/></button></div>)}
                 </div>
               </aside>
               <section className="ai-studio-chat flex h-[min(76dvh,820px)] min-h-[540px] min-w-0 flex-col overflow-hidden rounded-2xl xl:h-[720px]">
@@ -1295,8 +1318,31 @@ export default function DashboardWorkspace() {
         </>}
         <footer className="mt-10 flex flex-col justify-between gap-2 border-t border-[#e9ece9] py-5 text-[10px] text-[#929992] sm:flex-row"><span>MILE · Freelancer workspace</span><span>Guidance, not guarantees of rankings or orders.</span></footer>
       </div>
-      <a href="/explore" className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-[#dfe7d8] bg-white px-4 py-3 text-[10px] font-extrabold text-[#283a25] shadow-[0_8px_28px_rgba(17,30,18,.13)] transition hover:-translate-y-0.5 hover:border-[#9ab66b]" aria-label="Explore the MILE guide"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#eaf2dc] text-[#405d25]">?</span> Explore MILE</a>
+      {section !== "AI Growth Coach" && <a href="/explore" className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full border border-[#dfe7d8] bg-white px-4 py-3 text-[10px] font-extrabold text-[#283a25] shadow-[0_8px_28px_rgba(17,30,18,.13)] transition hover:-translate-y-0.5 hover:border-[#9ab66b]" aria-label="Explore the MILE guide"><span className="flex h-6 w-6 items-center justify-center rounded-full bg-[#eaf2dc] text-[#405d25]">?</span> Explore MILE</a>}
       {showFirstVisitTour && profile?.id && !loading && <MileFirstVisitTour userId={profile.id} onComplete={() => setShowFirstVisitTour(false)} />}
+      {historyPreview && (
+        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#090B0F]/65 p-3 backdrop-blur-sm sm:p-6" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)setHistoryPreview(null);}}>
+          <section role="dialog" aria-modal="true" aria-labelledby="history-preview-title" className="flex max-h-[88dvh] w-full max-w-[760px] flex-col overflow-hidden rounded-2xl border border-[#303630] bg-[#111511] text-white shadow-2xl">
+            <header className="flex items-center justify-between gap-3 border-b border-white/10 px-5 py-4">
+              <div className="min-w-0"><p className="text-[10px] font-bold tracking-[.16em] text-[#b8d66b]">SAVED CONVERSATION</p><h2 id="history-preview-title" className="mt-1 truncate text-base font-semibold">{historyPreview.title}</h2></div>
+              <button type="button" onClick={()=>setHistoryPreview(null)} className="rounded-lg p-2 text-white/70 transition hover:bg-white/10 hover:text-white" aria-label="Close conversation preview"><X size={19}/></button>
+            </header>
+            <div className="min-h-0 flex-1 space-y-5 overflow-y-auto px-5 py-5">
+              {historyPreviewLoading ? <div className="flex items-center justify-center gap-2 py-12 text-sm text-white/60"><LoaderCircle size={17} className="animate-spin"/> Loading conversation…</div> : historyPreview.messages.map((item,index)=><article key={index} className={item.role==="user"?"ml-auto max-w-[88%] rounded-2xl bg-[#263126] p-4":"mr-auto max-w-full"}>
+                <p className="mb-2 flex items-center gap-2 text-[10px] font-semibold text-white/55">{item.role==="user"?"You":"MILE Growth Coach"}</p>
+                <p className="whitespace-pre-wrap text-sm leading-7 text-white/90">{item.content}</p>
+                {item.attachments?.length ? <div className="mt-3 flex flex-wrap gap-2">{item.attachments.map((file,i)=><a key={i} href={file.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-[11px] text-white/80"><FileSearch size={13}/>{file.name}</a>)}</div> : null}
+              </article>)}
+              {!historyPreviewLoading && !historyPreview.messages.length && <p className="py-10 text-center text-sm text-white/50">No messages found in this conversation.</p>}
+            </div>
+            <footer className="flex flex-col-reverse gap-2 border-t border-white/10 px-5 py-4 sm:flex-row sm:justify-end">
+              <button type="button" onClick={()=>setHistoryPreview(null)} className="rounded-xl border border-white/15 px-4 py-2.5 text-xs font-semibold text-white/75 hover:bg-white/5">Close</button>
+              <button type="button" disabled={historyPreviewLoading} onClick={()=>{const id=historyPreview.id;setHistoryPreview(null);setCoachHistoryOpen(false);void openCoachChat(id);}} className="rounded-xl bg-[#d7f36a] px-4 py-2.5 text-xs font-bold text-[#172014] disabled:opacity-50">Continue this conversation</button>
+            </footer>
+          </section>
+        </div>
+      )}
+
       {logoutConfirmOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#090B0F]/55 p-4 backdrop-blur-sm" role="presentation" onMouseDown={(event)=>{if(event.target===event.currentTarget)setLogoutConfirmOpen(false);}}>
           <div role="dialog" aria-modal="true" aria-labelledby="logout-dialog-title" className="w-full max-w-[420px] rounded-2xl border border-[#e5e7eb] bg-white p-6 shadow-2xl">
