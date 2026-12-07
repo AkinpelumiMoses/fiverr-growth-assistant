@@ -4136,3 +4136,83 @@ body{background:var(--page);color:var(--ink)}
  .workspace-content .ai-studio-shell .ai-studio-compose textarea{min-height:48px!important;max-height:120px!important}
 }
 @media(prefers-reduced-motion:reduce){.workspace-content .ai-studio-shell .ai-studio-suggestion{transition:none!important}}
+
+
+/* MILE AI Coach — true dark monochrome theme: black surfaces, white typography and controls. */
+.workspace-content .ai-studio-shell{
+  background:#050505!important;color:#fff!important;border:1px solid #292929!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.24)!important;
+}
+.workspace-content .ai-studio-shell h1,
+.workspace-content .ai-studio-shell h2,
+.workspace-content .ai-studio-shell h3,
+.workspace-content .ai-studio-shell h4,
+.workspace-content .ai-studio-shell strong{color:#fff!important}
+.workspace-content .ai-studio-shell p,
+.workspace-content .ai-studio-shell label,
+.workspace-content .ai-studio-shell span{color:#bdbdbd!important}
+.workspace-content .ai-studio-shell .ai-studio-history,
+.workspace-content .ai-studio-shell .ai-studio-chat,
+.workspace-content .ai-studio-shell .ai-studio-topline,
+.workspace-content .ai-studio-shell .ai-studio-compose{
+  background:#0b0b0b!important;border:1px solid #292929!important;color:#fff!important;
+  box-shadow:none!important;
+}
+.workspace-content .ai-studio-shell .ai-studio-topline p:first-child,
+.workspace-content .ai-studio-shell .ai-studio-chat h3{color:#fff!important}
+.workspace-content .ai-studio-shell .ai-studio-topline p:last-child{color:#999!important}
+.workspace-content .ai-studio-shell .ai-studio-user{
+  background:#242424!important;border:1px solid #383838!important;color:#fff!important;
+}
+.workspace-content .ai-studio-shell .ai-studio-assistant{
+  background:#0b0b0b!important;border:1px solid #292929!important;color:#fff!important;
+  box-shadow:none!important;
+}
+.workspace-content .ai-studio-shell .ai-studio-user p,
+.workspace-content .ai-studio-shell .ai-studio-assistant p,
+.workspace-content .ai-studio-shell .ai-studio-user div,
+.workspace-content .ai-studio-shell .ai-studio-assistant div,
+.workspace-content .ai-studio-shell .ai-studio-chat .whitespace-pre-wrap{color:#f5f5f5!important}
+.workspace-content .ai-studio-shell .ai-studio-suggestion{
+  background:#111!important;border:1px solid #3a3a3a!important;color:#fff!important;
+  box-shadow:none!important;border-radius:12px!important;
+}
+.workspace-content .ai-studio-shell .ai-studio-suggestion:hover,
+.workspace-content .ai-studio-shell .ai-studio-history button:hover,
+.workspace-content .ai-studio-shell .ai-studio-compose button:hover{background:#292929!important}
+.workspace-content .ai-studio-shell .ai-studio-compose>div{
+  background:#111!important;border:1px solid #555!important;
+}
+.workspace-content .ai-studio-shell textarea{
+  background:transparent!important;color:#fff!important;border:0!important;
+}
+.workspace-content .ai-studio-shell textarea::placeholder{color:#888!important}
+.workspace-content .ai-studio-shell .ai-studio-primary{
+  background:#fff!important;border:1px solid #fff!important;color:#050505!important;
+}
+.workspace-content .ai-studio-shell .ai-studio-primary svg{color:#050505!important}
+.workspace-content .ai-studio-shell .ai-studio-compose button[type="submit"],
+.workspace-content .ai-studio-shell .ai-studio-compose button[aria-label="Send voice note"]{
+  background:#fff!important;border:1px solid #fff!important;color:#050505!important;
+}
+.workspace-content .ai-studio-shell .ai-studio-compose button[type="submit"] svg,
+.workspace-content .ai-studio-shell .ai-studio-compose button[aria-label="Send voice note"] svg{color:#050505!important}
+.workspace-content .ai-studio-shell .ai-studio-compose button:disabled{opacity:.38!important}
+.workspace-content .ai-studio-shell .ai-studio-history button{color:#f5f5f5!important}
+.workspace-content .ai-studio-shell .ai-studio-history button svg{color:#f5f5f5!important}
+.workspace-content .ai-studio-shell .ai-studio-history button[title="Delete conversation"]{color:#aaa!important}
+.workspace-content .ai-studio-shell .ai-studio-history button[title="Delete conversation"]:hover{color:#fff!important}
+.workspace-content .ai-studio-shell .ai-studio-accent{color:#fff!important}
+.workspace-content .ai-studio-shell [class*="text-emerald"],
+.workspace-content .ai-studio-shell [class*="text-green"],
+.workspace-content .ai-studio-shell [class*="text-[#1DBF73"],
+.workspace-content .ai-studio-shell [class*="text-[#d9e76b"]{color:#fff!important}
+.workspace-content .ai-studio-shell [class*="bg-[#1DBF73"],
+.workspace-content .ai-studio-shell [class*="bg-emerald"]{background:#fff!important;color:#050505!important}
+.workspace-content .ai-studio-shell button:focus-visible{outline:2px solid #fff!important;outline-offset:3px!important}
+@media(max-width:640px){
+ .workspace-content .ai-studio-shell{background:#050505!important;border-color:#292929!important}
+ .workspace-content .ai-studio-shell .ai-studio-chat,
+ .workspace-content .ai-studio-shell .ai-studio-history{background:#0b0b0b!important}
+ .workspace-content .ai-studio-shell .ai-studio-compose{background:#0b0b0b!important}
+}
